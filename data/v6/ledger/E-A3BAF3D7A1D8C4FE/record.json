@@ -1,0 +1,115 @@
+{
+  "case_id": "E-A3BAF3D7A1D8C4FE",
+  "initial_sha256": "d0312d2082afe6ed39782f9d2d95c4a459474d7fcb0fe93d264591d5a95313d5",
+  "order": [
+    "generic",
+    "selective"
+  ],
+  "physical_stages": [
+    "diagnosis"
+  ],
+  "arms": {
+    "generic": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 413,
+          "output_tokens": 136,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 14.020636308000007,
+        "logical_elapsed_seconds": 14.020637507999993,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1878,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 136,
+              "prompt_tokens": 413,
+              "total_tokens": 549,
+              "completion_tokens_details": null
+            },
+            "seconds": 14.016845907999993
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE id='V-D')=vault_id AND temperature='warm'",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    },
+    "selective": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 413,
+          "output_tokens": 136,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 0.003710500000011052,
+        "logical_elapsed_seconds": 14.020530808000004,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1878,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 136,
+              "prompt_tokens": 413,
+              "total_tokens": 549,
+              "completion_tokens_details": null
+            },
+            "seconds": 1.100000000064938e-05
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE id='V-D')=vault_id AND temperature='warm'",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    }
+  }
+}

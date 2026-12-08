@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 252,
+    "prompt_tokens": 426,
+    "total_tokens": 678,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter on garden label must match the allowed values defined in the evidence.\",\n      \"evidence\": \"The evidence specifies that the gardens.label field contains values 'open' or 'closed'. The SQL attempts to filter by 'G-04', which is not a valid label value according to the provided schema metadata.\",\n      \"source_quote\": \"WHERE x.label='G-04'\",\n      \"confidence\": \"medium\"\n    },\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter on element must match the requested entity.\",\n      \"evidence\": \"The question asks for 'oxygen' samples, but the SQL filters for the literal character 'O'. There is no evidence provided that 'O' is the correct representation for oxygen in the samples.element field.\",\n      \"source_quote\": \"s.element='O'\",\n      \"confidence\": \"low\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 417.001731924,
+  "dispatch_epoch_ns": 1796593902903602624,
+  "queue_wait_seconds": 10.82050297699999,
+  "provider_seconds": 1.4540262759999791
+}

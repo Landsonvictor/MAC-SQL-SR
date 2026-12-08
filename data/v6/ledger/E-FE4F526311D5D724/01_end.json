@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 252,
+    "prompt_tokens": 425,
+    "total_tokens": 677,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter on garden label 'G-01' is incorrect based on the provided evidence.\",\n      \"evidence\": \"The evidence states the allowed values for gardens.label are ['open', 'closed']. 'G-01' is an identifier, not a label, and does not match the allowed category values.\",\n      \"source_quote\": \"WHERE g.label='G-01'\",\n      \"confidence\": \"medium\"\n    },\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter on element 'C' is not supported by the provided schema or evidence.\",\n      \"evidence\": \"The evidence does not define 'C' as a valid value for the element field in the samples table, nor does the question specify 'carbon' maps to 'C'.\",\n      \"source_quote\": \"s.element='C'\",\n      \"confidence\": \"medium\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 192.695483233,
+  "dispatch_epoch_ns": 1796593678597351633,
+  "queue_wait_seconds": 13.150104166999995,
+  "provider_seconds": 1.8811750319999874
+}

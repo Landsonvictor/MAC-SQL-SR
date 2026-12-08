@@ -1,0 +1,34 @@
+{
+  "stage": "repair",
+  "prompt_sha256": "310c890ae04bae1446e722926778a8a1fa1e6eb8741780e632d2f4bf028a520b",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "repair_proposal",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sql_final": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string"
+              },
+              "justification": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content",
+              "justification"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  }
+}

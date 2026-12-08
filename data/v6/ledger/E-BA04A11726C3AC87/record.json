@@ -1,0 +1,231 @@
+{
+  "case_id": "E-BA04A11726C3AC87",
+  "initial_sha256": "fd84b6fb7a977118d9f551ab79888b3e3b2edb49ef21644bd4cdacb122467129",
+  "order": [
+    "selective",
+    "generic"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "selective": {
+      "status": "accepted",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 963,
+          "output_tokens": 229,
+          "attempts": 1,
+          "executions": 1
+        },
+        "elapsed_seconds": 32.539364965999994,
+        "logical_elapsed_seconds": 32.539365066000016,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1882,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 138,
+              "prompt_tokens": 413,
+              "total_tokens": 551,
+              "completion_tokens_details": null
+            },
+            "seconds": 15.915803876999973
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 2679,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 91,
+              "prompt_tokens": 550,
+              "total_tokens": 641,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.60686339
+          },
+          {
+            "stage": "execution",
+            "seconds": 0.006746198999962871
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'",
+      "changed": [
+        "sql_final",
+        "result"
+      ],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'\",\n    \"justification\": \"The original query incorrectly attempted to filter the vaults table by status using the vault ID 'V-D'. Since the vault ID is already known, the query should directly filter the bins table by the vault_id column.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The original query incorrectly attempted to filter the vaults table by status using the vault ID 'V-D'. Since the vault ID is already known, the query should directly filter the bins table by the vault_id column.",
+            "changed_parents": [],
+            "previous_version": "058bab0a9accaa10bb07b99c2e4b3a44605e3d633f4e277c58aceefd55a51980",
+            "dependency_versions": [
+              [
+                "intent",
+                "63adfb6e4b7e82aeafbc7e9826b76fc0aff5f47e2c6096b63c808cd42fde7620"
+              ],
+              [
+                "selection",
+                "5d33664aedd68ecf3b68ba6bdb00db072925ca0a7013e242742487bf3018bb6a"
+              ],
+              [
+                "sql_initial",
+                "2104bf8ed4607fe89bda93cdcd9f34e40f7287adab39f8af2974b7a943dbe7f2"
+              ]
+            ]
+          },
+          {
+            "artifact_id": "result",
+            "action": "recompute",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Read-only recomputation."
+            },
+            "justification": "Recompute from current SQL",
+            "changed_parents": [
+              "sql_final"
+            ],
+            "previous_version": "f1cabfb30d5d8a5d275d5008eaabda659cbd3e8c7b2e6552c5da76b4c13304d7",
+            "dependency_versions": [
+              [
+                "sql_final",
+                "f789a25239dd341ecf3327b7f1fa34fe74e08dcf303c09dcb19aa3ccb7cb9d17"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "generic": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1074,
+          "output_tokens": 398,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 16.08998169900002,
+        "logical_elapsed_seconds": 32.005763075999994,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1882,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 138,
+              "prompt_tokens": 413,
+              "total_tokens": 551,
+              "completion_tokens_details": null
+            },
+            "seconds": 9.999999974752427e-06
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4150,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 260,
+              "prompt_tokens": 661,
+              "total_tokens": 921,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.08346579900001
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE status='V-D')=vault_id AND temperature='warm'",
+      "changed": [],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter bins by the specified vault ID 'V-D' and the temperature status 'warm'.\",\n      \"sql\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\"\n    },\n    \"justification\": \"The original plan incorrectly used the vault status field for filtering by ID. The revised plan correctly joins the bins and vaults tables to filter by the specific vault ID and temperature.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\",\n    \"justification\": \"The original SQL query was logically flawed by attempting to filter vaults by status using an ID value. The corrected query uses a JOIN to properly associate bins with the specific vault ID 'V-D' and filters by the 'warm' temperature.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Filter bins by the specified vault ID 'V-D' and the temperature status 'warm'.",
+          "sql": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'"
+        },
+        "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'"
+      },
+      "checked_proposal": {
+        "plan": "Filter bins by the specified vault ID 'V-D' and the temperature status 'warm'.\n\n```sql\nSELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\n```",
+        "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'",
+        "sql_initial": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "plan",
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The original plan incorrectly used the vault status field for filtering by ID. The revised plan correctly joins the bins and vaults tables to filter by the specific vault ID and temperature.",
+            "changed_parents": [],
+            "previous_version": "3086694b80dc26d2d94072aa0abce13022eaab9991303f5995dc03bbfd103472",
+            "dependency_versions": [
+              [
+                "intent",
+                "63adfb6e4b7e82aeafbc7e9826b76fc0aff5f47e2c6096b63c808cd42fde7620"
+              ],
+              [
+                "selection",
+                "5d33664aedd68ecf3b68ba6bdb00db072925ca0a7013e242742487bf3018bb6a"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

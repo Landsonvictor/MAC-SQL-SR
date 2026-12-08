@@ -1,0 +1,123 @@
+{
+  "stage": "repair",
+  "prompt_sha256": "9fbabe6bbe023d375bc573019c754b8504d799856889d311a9c2674b19b31487",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "repair_proposal",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string"
+                  },
+                  "sql": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "description",
+                  "sql"
+                ],
+                "additionalProperties": false
+              },
+              "justification": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content",
+              "justification"
+            ],
+            "additionalProperties": false
+          },
+          "selection": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "object",
+                "properties": {
+                  "bins": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "gardens": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "samples": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "vaults": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "justification": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content",
+              "justification"
+            ],
+            "additionalProperties": false
+          },
+          "sql_final": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string"
+              },
+              "justification": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content",
+              "justification"
+            ],
+            "additionalProperties": false
+          },
+          "sql_initial": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string"
+              },
+              "justification": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "content",
+              "justification"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  }
+}

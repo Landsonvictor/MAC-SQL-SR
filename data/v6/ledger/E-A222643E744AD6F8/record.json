@@ -1,0 +1,205 @@
+{
+  "case_id": "E-A222643E744AD6F8",
+  "initial_sha256": "c6ad732862461a89eaf80fe0c5dc7b92e359a7a5c959a533903538a185719763",
+  "order": [
+    "generic",
+    "selective"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "generic": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1104,
+          "output_tokens": 337,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 17.34521952,
+        "logical_elapsed_seconds": 17.34522002,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1899,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 149,
+              "prompt_tokens": 423,
+              "total_tokens": 572,
+              "completion_tokens_details": null
+            },
+            "seconds": 1.1278104570000096
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4198,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 188,
+              "prompt_tokens": 681,
+              "total_tokens": 869,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.210678162999997
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.status='V-A') AND b.temperature='hot'",
+      "changed": [],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of bins where the vault_id matches the identifier 'V-A' and the temperature is 'hot'.\",\n      \"sql\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'\"\n    },\n    \"justification\": \"The original plan incorrectly filtered by vault status instead of the vault identifier 'V-A'. The updated plan correctly targets the vault_id column.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'\",\n    \"justification\": \"The previous SQL incorrectly used a subquery on the status column. The corrected SQL directly filters by the vault_id identifier as requested.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Count the number of bins where the vault_id matches the identifier 'V-A' and the temperature is 'hot'.",
+          "sql": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'"
+        },
+        "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'"
+      },
+      "checked_proposal": {
+        "plan": "Count the number of bins where the vault_id matches the identifier 'V-A' and the temperature is 'hot'.\n\n```sql\nSELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'\n```",
+        "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'",
+        "sql_initial": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "plan",
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The original plan incorrectly filtered by vault status instead of the vault identifier 'V-A'. The updated plan correctly targets the vault_id column.",
+            "changed_parents": [],
+            "previous_version": "0b4c690ddae2f4b7a0d54fe2a36b1b388fa579c82e400b42aadf351b63fc62ba",
+            "dependency_versions": [
+              [
+                "intent",
+                "97b3389394398ad9728eb6a9e862000a0543e5c6123a07247ae6681fef1da5dd"
+              ],
+              [
+                "selection",
+                "f303333a1f5b5c8b3f54d1ab4010b748194f3657e7f95e13ee1af3f74ce1bf02"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "selective": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 993,
+          "output_tokens": 255,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 16.081716475000007,
+        "logical_elapsed_seconds": 17.209506632,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1899,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 149,
+              "prompt_tokens": 423,
+              "total_tokens": 572,
+              "completion_tokens_details": null
+            },
+            "seconds": 1.039999999363772e-05
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 2727,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 106,
+              "prompt_tokens": 570,
+              "total_tokens": 676,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.075099375000008
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.status='V-A') AND b.temperature='hot'",
+      "changed": [],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins b JOIN vaults v ON b.vault_id = v.id WHERE v.id = 'V-A' AND b.temperature = 'hot'\",\n    \"justification\": \"The original query incorrectly filtered the vault status by the identifier 'V-A'. The corrected query joins bins with vaults and filters by the vault identifier 'V-A' directly, while maintaining the temperature filter.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT COUNT(*) FROM bins b JOIN vaults v ON b.vault_id = v.id WHERE v.id = 'V-A' AND b.temperature = 'hot'"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT COUNT(*) FROM bins b JOIN vaults v ON b.vault_id = v.id WHERE v.id = 'V-A' AND b.temperature = 'hot'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "sql_final",
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The original query incorrectly filtered the vault status by the identifier 'V-A'. The corrected query joins bins with vaults and filters by the vault identifier 'V-A' directly, while maintaining the temperature filter.",
+            "changed_parents": [],
+            "previous_version": "b958ddeb4bdbf960ab465c3a3146c8d8c7b830b3e0473aed52261cc6e65b43b9",
+            "dependency_versions": [
+              [
+                "intent",
+                "97b3389394398ad9728eb6a9e862000a0543e5c6123a07247ae6681fef1da5dd"
+              ],
+              [
+                "selection",
+                "f303333a1f5b5c8b3f54d1ab4010b748194f3657e7f95e13ee1af3f74ce1bf02"
+              ],
+              [
+                "sql_initial",
+                "a1edfc01db8e5379bfd88bb0fa794b9b4cf7274077f244df5e6abe9a08046386"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

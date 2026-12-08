@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 277,
+    "prompt_tokens": 426,
+    "total_tokens": 703,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter for the garden identifier is incorrect based on the provided schema.\",\n      \"evidence\": \"The question asks for garden 'G-04', but the SQL filters on 'x.id' instead of 'x.label'. The evidence states 'gardens.id' is the identifier field, but 'G-04' is a label value, not an ID.\",\n      \"source_quote\": \"s.garden_id=(SELECT x.id FROM gardens x WHERE x.id='G-04')\",\n      \"confidence\": \"medium\"\n    },\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter for the element 'oxygen' is incorrect.\",\n      \"evidence\": \"The question asks for 'oxygen' samples, but the SQL filters for 's.element='O''. There is no evidence provided that 'O' is the valid code for oxygen in the samples table.\",\n      \"source_quote\": \"s.element='O'\",\n      \"confidence\": \"medium\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 336.893712871,
+  "dispatch_epoch_ns": 1796593822795581671,
+  "queue_wait_seconds": 12.991233555000008,
+  "provider_seconds": 3.024505949999991
+}

@@ -1,0 +1,305 @@
+{
+  "case_id": "E-DBFD22D65229E07D",
+  "initial_sha256": "b6d617d8fa256e8f45b181dd4f4a48a893f2889d0176fa6af3a4c43dd53f5d91",
+  "order": [
+    "generic",
+    "selective"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "generic": {
+      "status": "accepted",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1089,
+          "output_tokens": 372,
+          "attempts": 1,
+          "executions": 1
+        },
+        "elapsed_seconds": 28.190780122000035,
+        "logical_elapsed_seconds": 28.190780322000023,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1861,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 166,
+              "prompt_tokens": 407,
+              "total_tokens": 573,
+              "completion_tokens_details": null
+            },
+            "seconds": 11.695429611999998
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4232,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 206,
+              "prompt_tokens": 682,
+              "total_tokens": 888,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.464021409999987
+          },
+          {
+            "stage": "execution",
+            "seconds": 0.008646699999985685
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'",
+      "changed": [
+        "plan",
+        "sql_initial",
+        "sql_final",
+        "result"
+      ],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of records in the bins table where the vault_id matches the vault with the identifier 'V-C'.\",\n      \"sql\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'\"\n    },\n    \"justification\": \"The original plan and SQL incorrectly filtered by vault status instead of the vault identifier. The correct approach is to filter the bins table directly by the vault_id column using the provided identifier 'V-C'.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'\",\n    \"justification\": \"The previous SQL attempted to perform a subquery on the status column, which is invalid for the identifier 'V-C'. Filtering directly on the vault_id column is the correct way to count bins for a specific vault.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Count the number of records in the bins table where the vault_id matches the vault with the identifier 'V-C'.",
+          "sql": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'"
+        },
+        "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'"
+      },
+      "checked_proposal": {
+        "plan": "Count the number of records in the bins table where the vault_id matches the vault with the identifier 'V-C'.\n\n```sql\nSELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'\n```",
+        "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'",
+        "sql_initial": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The original plan and SQL incorrectly filtered by vault status instead of the vault identifier. The correct approach is to filter the bins table directly by the vault_id column using the provided identifier 'V-C'.",
+            "changed_parents": [],
+            "previous_version": "a86111a8a7d2fa4ac002209493aca315d2c7686f58d03b67919f87c7c7ddbe39",
+            "dependency_versions": [
+              [
+                "intent",
+                "2fb043893ddd7a8a5b2dc94959a1f28dcd6f0067e1ab7e440c14cee55be9327f"
+              ],
+              [
+                "selection",
+                "321fc80bd5372a3901248419bbed40bb16f27eb1bc03c4ee7a1821b506b9c7db"
+              ]
+            ]
+          },
+          {
+            "artifact_id": "sql_initial",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Initial SQL follows the validated binding and SQL-backed plan."
+            },
+            "justification": "Deterministic extraction of the final SQL block from the changed plan.",
+            "changed_parents": [
+              "plan"
+            ],
+            "previous_version": "0baf41af435ee8f4ca246bae358186498195d02d0abcdc170f0e15da86a403b4",
+            "dependency_versions": [
+              [
+                "plan",
+                "f695dd101139d68e5d40f5f021e3907dbd2cef1e57308e3b5510d2bf34858ee6"
+              ]
+            ]
+          },
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The previous SQL attempted to perform a subquery on the status column, which is invalid for the identifier 'V-C'. Filtering directly on the vault_id column is the correct way to count bins for a specific vault.",
+            "changed_parents": [
+              "sql_initial"
+            ],
+            "previous_version": "e059bdd680f689530e2cc9e0a1c3411ac477cc58dce92dc48e8245129dab0399",
+            "dependency_versions": [
+              [
+                "intent",
+                "2fb043893ddd7a8a5b2dc94959a1f28dcd6f0067e1ab7e440c14cee55be9327f"
+              ],
+              [
+                "selection",
+                "321fc80bd5372a3901248419bbed40bb16f27eb1bc03c4ee7a1821b506b9c7db"
+              ],
+              [
+                "sql_initial",
+                "5d47b9d7ec07738a2b0f1dcf9dfbfdb25d609597e2d185e3a3cb6fcb5f74fdfd"
+              ]
+            ]
+          },
+          {
+            "artifact_id": "result",
+            "action": "recompute",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Read-only recomputation."
+            },
+            "justification": "Recompute from current SQL",
+            "changed_parents": [
+              "sql_final"
+            ],
+            "previous_version": "352db4f44e1a1aeb42913cbe16985ce1eeb73778c2565bf7dd5d392ab18fe3c6",
+            "dependency_versions": [
+              [
+                "sql_final",
+                "747b09fbb57cf642a7ffeaeccd0ad4fa451521b584a5f51822c681c6fe161df9"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "selective": {
+      "status": "accepted",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 978,
+          "output_tokens": 249,
+          "attempts": 1,
+          "executions": 1
+        },
+        "elapsed_seconds": 17.073230642999988,
+        "logical_elapsed_seconds": 28.768626855000036,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1861,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 166,
+              "prompt_tokens": 407,
+              "total_tokens": 573,
+              "completion_tokens_details": null
+            },
+            "seconds": 1.0900000006586197e-05
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 2761,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 83,
+              "prompt_tokens": 571,
+              "total_tokens": 654,
+              "completion_tokens_details": null
+            },
+            "seconds": 17.05616904300001
+          },
+          {
+            "stage": "execution",
+            "seconds": 0.00847840000000133
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id='V-C'",
+      "changed": [
+        "sql_final",
+        "result"
+      ],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins WHERE vault_id='V-C'\",\n    \"justification\": \"The original query incorrectly filtered the vaults table by status using the identifier 'V-C'. Since 'V-C' is the vault ID, the query should directly filter the bins table by vault_id.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id='V-C'"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id='V-C'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The original query incorrectly filtered the vaults table by status using the identifier 'V-C'. Since 'V-C' is the vault ID, the query should directly filter the bins table by vault_id.",
+            "changed_parents": [],
+            "previous_version": "e059bdd680f689530e2cc9e0a1c3411ac477cc58dce92dc48e8245129dab0399",
+            "dependency_versions": [
+              [
+                "intent",
+                "2fb043893ddd7a8a5b2dc94959a1f28dcd6f0067e1ab7e440c14cee55be9327f"
+              ],
+              [
+                "selection",
+                "321fc80bd5372a3901248419bbed40bb16f27eb1bc03c4ee7a1821b506b9c7db"
+              ],
+              [
+                "sql_initial",
+                "0baf41af435ee8f4ca246bae358186498195d02d0abcdc170f0e15da86a403b4"
+              ]
+            ]
+          },
+          {
+            "artifact_id": "result",
+            "action": "recompute",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Read-only recomputation."
+            },
+            "justification": "Recompute from current SQL",
+            "changed_parents": [
+              "sql_final"
+            ],
+            "previous_version": "352db4f44e1a1aeb42913cbe16985ce1eeb73778c2565bf7dd5d392ab18fe3c6",
+            "dependency_versions": [
+              [
+                "sql_final",
+                "b4dee8f55e1898573bd53ccd16b8a8cd6f9da234c2fd26051f8e4662fd65ac7c"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

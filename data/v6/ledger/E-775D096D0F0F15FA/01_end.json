@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 141,
+    "prompt_tokens": 413,
+    "total_tokens": 554,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter condition for the vault identifier is incorrect.\",\n      \"evidence\": \"The query attempts to match the vault identifier 'V-B' against the 'status' column of the vaults table, rather than the 'id' column. The background evidence specifies 'vaults.id' as the identifier field.\",\n      \"source_quote\": \"vault_id=(SELECT id FROM vaults WHERE 'V-B'=status)\",\n      \"confidence\": \"medium\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 529.178832238,
+  "dispatch_epoch_ns": 1796594015080702038,
+  "queue_wait_seconds": 13.90494813099997,
+  "provider_seconds": 9.639036022999903
+}

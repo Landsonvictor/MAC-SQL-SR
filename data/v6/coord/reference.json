@@ -1,0 +1,98 @@
+[
+  {
+    "id": "E-D5BAA978983B6369",
+    "group": "G1",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-FE4F526311D5D724",
+    "group": "G1",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  },
+  {
+    "id": "E-456D044BC1F49414",
+    "group": "G2",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-DDC012F8A7865584",
+    "group": "G2",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  },
+  {
+    "id": "E-8B64441C516B64AE",
+    "group": "G3",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-DE2BA9C8CF2ED1DF",
+    "group": "G3",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  },
+  {
+    "id": "E-5926363FE6A11024",
+    "group": "G4",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-BC322BD5635917D4",
+    "group": "G4",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  },
+  {
+    "id": "E-05FE02883EC5C2E3",
+    "group": "V1",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-A222643E744AD6F8",
+    "group": "V1",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  },
+  {
+    "id": "E-4EE14C1FD194910B",
+    "group": "V2",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-775D096D0F0F15FA",
+    "group": "V2",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  },
+  {
+    "id": "E-A407E15D7FF35253",
+    "group": "V3",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-DBFD22D65229E07D",
+    "group": "V3",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  },
+  {
+    "id": "E-A3BAF3D7A1D8C4FE",
+    "group": "V4",
+    "expected_state": "matched",
+    "expected_authorization": false
+  },
+  {
+    "id": "E-BA04A11726C3AC87",
+    "group": "V4",
+    "expected_state": "conflict",
+    "expected_authorization": true
+  }
+]

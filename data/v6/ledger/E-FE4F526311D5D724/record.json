@@ -1,0 +1,205 @@
+{
+  "case_id": "E-FE4F526311D5D724",
+  "initial_sha256": "0923a67040ea03035ff3af01462a57f5d2c911c4d53e98a9232c979319c7bcee",
+  "order": [
+    "generic",
+    "selective"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "generic": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1215,
+          "output_tokens": 429,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 30.823568061000003,
+        "logical_elapsed_seconds": 30.823568361000014,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1911,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 252,
+              "prompt_tokens": 425,
+              "total_tokens": 677,
+              "completion_tokens_details": null
+            },
+            "seconds": 15.040052400000008
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4600,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 177,
+              "prompt_tokens": 790,
+              "total_tokens": 967,
+              "completion_tokens_details": null
+            },
+            "seconds": 15.777135661000017
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.label='G-01')",
+      "changed": [],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of samples associated with the garden identified as 'G-01'.\",\n      \"sql\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'\"\n    },\n    \"justification\": \"The original plan incorrectly filtered by garden label instead of the garden identifier 'G-01' and assumed an unsupported 'C' element filter. The revised plan directly counts samples linked to the specified garden ID.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'\",\n    \"justification\": \"The query was updated to match the corrected plan, removing the invalid label filter and the unsupported element filter.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Count the number of samples associated with the garden identified as 'G-01'.",
+          "sql": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'"
+        },
+        "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'"
+      },
+      "checked_proposal": {
+        "plan": "Count the number of samples associated with the garden identified as 'G-01'.\n\n```sql\nSELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'\n```",
+        "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'",
+        "sql_initial": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "plan",
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The original plan incorrectly filtered by garden label instead of the garden identifier 'G-01' and assumed an unsupported 'C' element filter. The revised plan directly counts samples linked to the specified garden ID.",
+            "changed_parents": [],
+            "previous_version": "49af00de2ebbbf39166174314c2ff23a7e0a09b120c4a2488fac8b42c5de01fe",
+            "dependency_versions": [
+              [
+                "intent",
+                "aff15b60dc099c22c1d2ecadc78c570fe0df5ea615764a94cf629097035ed3c6"
+              ],
+              [
+                "selection",
+                "7e180d16e17e4ab0bdc99b8f57a7d9d0d4543fdfcf232df25785f3ab9b63ba89"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "selective": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1104,
+          "output_tokens": 368,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 16.928054505999995,
+        "logical_elapsed_seconds": 31.968086905999996,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1911,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 252,
+              "prompt_tokens": 425,
+              "total_tokens": 677,
+              "completion_tokens_details": null
+            },
+            "seconds": 4.490000000600958e-05
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 3129,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 116,
+              "prompt_tokens": 679,
+              "total_tokens": 795,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.921770605999995
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.label='G-01')",
+      "changed": [],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-01' AND s.element = 'carbon'\",\n    \"justification\": \"The original query incorrectly filtered by garden label using an identifier and used an unsupported abbreviation for the element. The corrected query joins the tables to filter by the garden identifier 'G-01' and uses the full string 'carbon' for the element filter.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT COUNT(*) FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-01' AND s.element = 'carbon'"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT COUNT(*) FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-01' AND s.element = 'carbon'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "sql_final",
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The original query incorrectly filtered by garden label using an identifier and used an unsupported abbreviation for the element. The corrected query joins the tables to filter by the garden identifier 'G-01' and uses the full string 'carbon' for the element filter.",
+            "changed_parents": [],
+            "previous_version": "4b1f0ede871efcf6489f28616ca8fd92ee6bfa3dc0d7eae3b3a8e4d622dda6c6",
+            "dependency_versions": [
+              [
+                "intent",
+                "aff15b60dc099c22c1d2ecadc78c570fe0df5ea615764a94cf629097035ed3c6"
+              ],
+              [
+                "selection",
+                "7e180d16e17e4ab0bdc99b8f57a7d9d0d4543fdfcf232df25785f3ab9b63ba89"
+              ],
+              [
+                "sql_initial",
+                "0e52332d02fde8cd6ff75157b95cc4433cd1fcbe99c87a777ef5cf480d7dc364"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,434 @@
+[
+  {
+    "id": "E-A222643E744AD6F8",
+    "question": "Count hot bins in vault V-A.",
+    "sql": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.status='V-A') AND b.temperature='hot'",
+    "contract": {
+      "identifier_literal": "V-A",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count hot bins in vault V-A."
+    }
+  },
+  {
+    "id": "E-456D044BC1F49414",
+    "question": "List sample numbers from garden G-02.",
+    "sql": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=id)=garden_id",
+    "contract": {
+      "identifier_literal": "G-02",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List sample numbers from garden G-02."
+    }
+  },
+  {
+    "id": "E-A3BAF3D7A1D8C4FE",
+    "question": "List warm bins in vault V-D.",
+    "sql": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE id='V-D')=vault_id AND temperature='warm'",
+    "contract": {
+      "identifier_literal": "V-D",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List warm bins in vault V-D."
+    }
+  },
+  {
+    "id": "E-DDC012F8A7865584",
+    "question": "List sample numbers from garden G-02.",
+    "sql": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=label)=garden_id",
+    "contract": {
+      "identifier_literal": "G-02",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List sample numbers from garden G-02."
+    }
+  },
+  {
+    "id": "E-FE4F526311D5D724",
+    "question": "Count carbon samples in garden G-01.",
+    "sql": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.label='G-01')",
+    "contract": {
+      "identifier_literal": "G-01",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count carbon samples in garden G-01."
+    }
+  },
+  {
+    "id": "E-4EE14C1FD194910B",
+    "question": "List cold bins in vault V-B.",
+    "sql": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=id)",
+    "contract": {
+      "identifier_literal": "V-B",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List cold bins in vault V-B."
+    }
+  },
+  {
+    "id": "E-A407E15D7FF35253",
+    "question": "Count bins in vault V-C.",
+    "sql": "SELECT COUNT(*) FROM bins WHERE vault_id=(SELECT id FROM vaults WHERE id='V-C')",
+    "contract": {
+      "identifier_literal": "V-C",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count bins in vault V-C."
+    }
+  },
+  {
+    "id": "E-8B64441C516B64AE",
+    "question": "Count samples with nitrogen in garden G-03.",
+    "sql": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03')) AND element='N'",
+    "contract": {
+      "identifier_literal": "G-03",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count samples with nitrogen in garden G-03."
+    }
+  },
+  {
+    "id": "E-DBFD22D65229E07D",
+    "question": "Count bins in vault V-C.",
+    "sql": "SELECT COUNT(*) FROM bins WHERE vault_id=(SELECT id FROM vaults WHERE status='V-C')",
+    "contract": {
+      "identifier_literal": "V-C",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count bins in vault V-C."
+    }
+  },
+  {
+    "id": "E-5926363FE6A11024",
+    "question": "List oxygen samples in garden G-04.",
+    "sql": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.id='G-04') AND s.element='O'",
+    "contract": {
+      "identifier_literal": "G-04",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List oxygen samples in garden G-04."
+    }
+  },
+  {
+    "id": "E-05FE02883EC5C2E3",
+    "question": "Count hot bins in vault V-A.",
+    "sql": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.id='V-A') AND b.temperature='hot'",
+    "contract": {
+      "identifier_literal": "V-A",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count hot bins in vault V-A."
+    }
+  },
+  {
+    "id": "E-DE2BA9C8CF2ED1DF",
+    "question": "Count samples with nitrogen in garden G-03.",
+    "sql": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE label='G-03')) AND element='N'",
+    "contract": {
+      "identifier_literal": "G-03",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count samples with nitrogen in garden G-03."
+    }
+  },
+  {
+    "id": "E-BC322BD5635917D4",
+    "question": "List oxygen samples in garden G-04.",
+    "sql": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.label='G-04') AND s.element='O'",
+    "contract": {
+      "identifier_literal": "G-04",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List oxygen samples in garden G-04."
+    }
+  },
+  {
+    "id": "E-BA04A11726C3AC87",
+    "question": "List warm bins in vault V-D.",
+    "sql": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE status='V-D')=vault_id AND temperature='warm'",
+    "contract": {
+      "identifier_literal": "V-D",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List warm bins in vault V-D."
+    }
+  },
+  {
+    "id": "E-D5BAA978983B6369",
+    "question": "Count carbon samples in garden G-01.",
+    "sql": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.id='G-01')",
+    "contract": {
+      "identifier_literal": "G-01",
+      "entity_id": [
+        "gardens",
+        "id"
+      ],
+      "outer_reference": [
+        "samples",
+        "garden_id"
+      ],
+      "category_column": [
+        "gardens",
+        "label"
+      ],
+      "category_values": [
+        "open",
+        "closed"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "Count carbon samples in garden G-01."
+    }
+  },
+  {
+    "id": "E-775D096D0F0F15FA",
+    "question": "List cold bins in vault V-B.",
+    "sql": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=status)",
+    "contract": {
+      "identifier_literal": "V-B",
+      "entity_id": [
+        "vaults",
+        "id"
+      ],
+      "outer_reference": [
+        "bins",
+        "vault_id"
+      ],
+      "category_column": [
+        "vaults",
+        "status"
+      ],
+      "category_values": [
+        "online",
+        "offline"
+      ],
+      "domain_basis": "enforced_enum",
+      "explicit": true,
+      "source": "List cold bins in vault V-B."
+    }
+  }
+]

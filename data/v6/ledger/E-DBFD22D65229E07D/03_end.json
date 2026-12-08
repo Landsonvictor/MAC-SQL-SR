@@ -1,0 +1,15 @@
+{
+  "stage": "repair",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 83,
+    "prompt_tokens": 571,
+    "total_tokens": 654,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins WHERE vault_id='V-C'\",\n    \"justification\": \"The original query incorrectly filtered the vaults table by status using the identifier 'V-C'. Since 'V-C' is the vault ID, the query should directly filter the bins table by vault_id.\"\n  }\n}",
+  "dispatch_monotonic_seconds": 320.875367415,
+  "dispatch_epoch_ns": 1796593806777236415,
+  "queue_wait_seconds": 14.057583840999996,
+  "provider_seconds": 2.978543300999945
+}

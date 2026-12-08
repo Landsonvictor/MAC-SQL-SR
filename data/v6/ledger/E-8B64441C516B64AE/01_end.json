@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 175,
+    "prompt_tokens": 417,
+    "total_tokens": 592,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter for the garden identifier is incorrect based on the provided schema.\",\n      \"evidence\": \"The question asks for garden 'G-03', but the schema defines the garden identifier as 'gardens.id'. The SQL uses 'id='G-03'', which assumes the ID is 'G-03', whereas the evidence implies 'G-03' is likely a label or a specific identifier format that may not match the primary key 'id'.\",\n      \"source_quote\": \"garden_id=(SELECT id FROM gardens WHERE id='G-03')\",\n      \"confidence\": \"medium\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 272.813666846,
+  "dispatch_epoch_ns": 1796593758715535046,
+  "queue_wait_seconds": 14.240334971000038,
+  "provider_seconds": 5.759156104999988
+}

@@ -1,0 +1,115 @@
+{
+  "case_id": "E-456D044BC1F49414",
+  "initial_sha256": "195b673e05d056a5a720044f5c7878fbe77b0bf1d15d1342ff42cd4b21f51473",
+  "order": [
+    "selective",
+    "generic"
+  ],
+  "physical_stages": [
+    "diagnosis"
+  ],
+  "arms": {
+    "selective": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 410,
+          "output_tokens": 214,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 18.110359326999998,
+        "logical_elapsed_seconds": 18.110359927000005,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1875,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 214,
+              "prompt_tokens": 410,
+              "total_tokens": 624,
+              "completion_tokens_details": null
+            },
+            "seconds": 18.107235927000005
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=id)=garden_id",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    },
+    "generic": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 410,
+          "output_tokens": 214,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 0.002682100000001242,
+        "logical_elapsed_seconds": 18.109901127,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1875,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 214,
+              "prompt_tokens": 410,
+              "total_tokens": 624,
+              "completion_tokens_details": null
+            },
+            "seconds": 9.399999996162478e-06
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=id)=garden_id",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    }
+  }
+}

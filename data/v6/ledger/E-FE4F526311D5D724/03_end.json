@@ -1,0 +1,15 @@
+{
+  "stage": "repair",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 679,
+    "total_tokens": 795,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-01' AND s.element = 'carbon'\",\n    \"justification\": \"The original query incorrectly filtered by garden label using an identifier and used an unsupported abbreviation for the element. The corrected query joins the tables to filter by the garden identifier 'G-01' and uses the full string 'carbon' for the element filter.\"\n  }\n}",
+  "dispatch_monotonic_seconds": 224.746072227,
+  "dispatch_epoch_ns": 1796593710647941027,
+  "queue_wait_seconds": 14.363424899999984,
+  "provider_seconds": 2.529672505999997
+}

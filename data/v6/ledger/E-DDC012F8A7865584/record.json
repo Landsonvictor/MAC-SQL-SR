@@ -1,0 +1,231 @@
+{
+  "case_id": "E-DDC012F8A7865584",
+  "initial_sha256": "ba2ca4b9a202255eae012c04e2f0a6d2332877ff6db7d203e80945e369742b68",
+  "order": [
+    "selective",
+    "generic"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "selective": {
+      "status": "accepted",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 978,
+          "output_tokens": 246,
+          "attempts": 1,
+          "executions": 1
+        },
+        "elapsed_seconds": 32.42866043000001,
+        "logical_elapsed_seconds": 32.428660630000024,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1878,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 160,
+              "prompt_tokens": 410,
+              "total_tokens": 570,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.197176761999998
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 2766,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 86,
+              "prompt_tokens": 568,
+              "total_tokens": 654,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.215349068999984
+          },
+          {
+            "stage": "execution",
+            "seconds": 0.007134098999983962
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM samples WHERE garden_id = 'G-02'",
+      "changed": [
+        "sql_final",
+        "result"
+      ],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT id FROM samples WHERE garden_id = 'G-02'\",\n    \"justification\": \"The previous query incorrectly attempted to filter by the label column using the garden ID. Since the garden ID is 'G-02', it should be used directly against the garden_id foreign key in the samples table.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT id FROM samples WHERE garden_id = 'G-02'"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT id FROM samples WHERE garden_id = 'G-02'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The previous query incorrectly attempted to filter by the label column using the garden ID. Since the garden ID is 'G-02', it should be used directly against the garden_id foreign key in the samples table.",
+            "changed_parents": [],
+            "previous_version": "925ae8277273c72dec04ba87ff04dc8474a7f3e577273c74bd8a64b166802fc0",
+            "dependency_versions": [
+              [
+                "intent",
+                "1761a09c75c8e609453ad185b9ae9ab3302d1d0f1eebbf35b7dfe76d2801bfab"
+              ],
+              [
+                "selection",
+                "c21a66a71fffceab6dc28a2ca9f8535d3e6718e7765d767ad027f334ec604590"
+              ],
+              [
+                "sql_initial",
+                "1f3eb996249693c6a13079842691e9339f37f8fa7e646a570d2ad7b017aa3e3f"
+              ]
+            ]
+          },
+          {
+            "artifact_id": "result",
+            "action": "recompute",
+            "verdict": {
+              "confirmed": true,
+              "evidence": "Read-only recomputation."
+            },
+            "justification": "Recompute from current SQL",
+            "changed_parents": [
+              "sql_final"
+            ],
+            "previous_version": "96fd23c081cd32dcebbba5e4ba9c753a832ed648bf841ab373310194c668f4b7",
+            "dependency_versions": [
+              [
+                "sql_final",
+                "9fd588b4a25be193b5bc39adcbf14c5e9f8a6c75983a01ad1d03c72f6308c01b"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "generic": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1089,
+          "output_tokens": 392,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 16.931981667000002,
+        "logical_elapsed_seconds": 33.129138428999994,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1878,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 160,
+              "prompt_tokens": 410,
+              "total_tokens": 570,
+              "completion_tokens_details": null
+            },
+            "seconds": 1.059999999597494e-05
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4237,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 232,
+              "prompt_tokens": 679,
+              "total_tokens": 911,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.92555866699999
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=label)=garden_id",
+      "changed": [],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter the samples table by joining with the gardens table where the garden id matches 'G-02' and select the sample id.\",\n      \"sql\": \"SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\"\n    },\n    \"justification\": \"The original plan incorrectly used the label column for the garden identifier 'G-02'. The correct approach is to filter by the gardens.id column.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\",\n    \"justification\": \"Corrected the SQL to join samples and gardens on the garden_id and filter by the specific garden identifier 'G-02' using the id column.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Filter the samples table by joining with the gardens table where the garden id matches 'G-02' and select the sample id.",
+          "sql": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'"
+        },
+        "sql_final": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'"
+      },
+      "checked_proposal": {
+        "plan": "Filter the samples table by joining with the gardens table where the garden id matches 'G-02' and select the sample id.\n\n```sql\nSELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\n```",
+        "sql_final": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'",
+        "sql_initial": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "plan",
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The original plan incorrectly used the label column for the garden identifier 'G-02'. The correct approach is to filter by the gardens.id column.",
+            "changed_parents": [],
+            "previous_version": "be49dc8ad75d2dafc836872ecbbefbb0f903ab7b936a0e90d5db110f057d6ddc",
+            "dependency_versions": [
+              [
+                "intent",
+                "1761a09c75c8e609453ad185b9ae9ab3302d1d0f1eebbf35b7dfe76d2801bfab"
+              ],
+              [
+                "selection",
+                "c21a66a71fffceab6dc28a2ca9f8535d3e6718e7765d767ad027f334ec604590"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

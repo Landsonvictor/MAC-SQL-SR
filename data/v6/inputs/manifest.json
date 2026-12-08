@@ -1,0 +1,28 @@
+{
+  "mode": "synthetic_repair_prepared",
+  "count": 16,
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0,
+  "cases_sha256": "23b7f2cd497274b443864c4c5732fe2a5630b91d432c2835aa4eca2820d50462",
+  "fixture_sha256": "00383f101931327b04c0c8cd3f55e09c40668f2c49db4bb41efb9be9b95c0304",
+  "reference_sha256": "a0cdceafebd70c363415b198cb1c1641154b3f518bcc2d610a6e36759dd39a40",
+  "runner_sha256": "03a38f3c2a6bea3c0ed09cef26c3d29c359f8a74bdaba983367a0317b478d3a9",
+  "B1": {
+    "calls": 4,
+    "input_tokens": 24000,
+    "output_tokens": 2000,
+    "attempts": 1,
+    "executions": 4,
+    "seconds": 120
+  },
+  "comparison_sha256": "f5c77f37334c5a29cfd0fe0a8274e729a5d932afac0cc2f5f2ec6b88617a8b6c",
+  "runtime_dependencies": {
+    "adapters.py": "7985ba710777a025296e56e2de01e3233ee48ea5ad8c66495b90345e5c6771e5",
+    "budget.py": "ef0824b8fe4c7431524fed42a20dfe77bee2ee2d4760190260930e3c7bf4f72a",
+    "dispatch.py": "5db27e0fdd2f6f5515975723ec420153b865398e1cedc244eacfc186750de0da"
+  },
+  "dispatch": {
+    "minimum_interval_seconds": 16,
+    "max_retries": 0
+  }
+}

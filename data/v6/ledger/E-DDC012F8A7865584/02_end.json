@@ -1,0 +1,15 @@
+{
+  "stage": "repair",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 86,
+    "prompt_tokens": 568,
+    "total_tokens": 654,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"sql_final\": {\n    \"content\": \"SELECT id FROM samples WHERE garden_id = 'G-02'\",\n    \"justification\": \"The previous query incorrectly attempted to filter by the label column using the garden ID. Since the garden ID is 'G-02', it should be used directly against the garden_id foreign key in the samples table.\"\n  }\n}",
+  "dispatch_monotonic_seconds": 160.658552649,
+  "dispatch_epoch_ns": 1796593646560421649,
+  "queue_wait_seconds": 14.298592418999988,
+  "provider_seconds": 1.9066101500000059
+}

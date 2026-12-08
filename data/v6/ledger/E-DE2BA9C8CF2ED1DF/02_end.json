@@ -1,0 +1,15 @@
+{
+  "stage": "repair",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 593,
+    "total_tokens": 707,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03' OR alternate='G-03')) AND element='N'\",\n    \"justification\": \"The original query incorrectly filtered by 'label', which only accepts 'open' or 'closed'. The identifier 'G-03' must be matched against the 'id' or 'alternate' fields of the gardens table to correctly identify the target garden.\"\n  }\n}",
+  "dispatch_monotonic_seconds": 384.95646848,
+  "dispatch_epoch_ns": 1796593870858339180,
+  "queue_wait_seconds": 14.329594366000038,
+  "provider_seconds": 1.577615241999979
+}

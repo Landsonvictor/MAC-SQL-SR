@@ -1,0 +1,1251 @@
+{
+  "D3": {
+    "cases": [
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 580,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 580,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 580,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 580,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 961,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 961,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 0,
+          "C2": 0,
+          "C3": 0
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 898,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 898,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 1008,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 1008,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 832,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 832,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 1116,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 1116,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 936,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 936,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 0,
+          "C2": 0,
+          "C3": 0
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 821,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 821,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 692,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 692,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 747,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 747,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 1182,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 1182,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 985,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 985,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 745,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 745,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 0,
+          "C2": 0,
+          "C3": 0
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 1108,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 1108,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 1085,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 1085,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 892,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 892,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 0,
+          "C2": 0,
+          "C3": 0
+        },
+        "changed_sql": {
+          "C2": true,
+          "C3": true
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 2203,
+            "calls": 2,
+            "executions": 1
+          },
+          "C3": {
+            "total_tokens": 2212,
+            "calls": 2,
+            "executions": 1
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 998,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 998,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 951,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 951,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 890,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 890,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 0,
+          "C2": 0,
+          "C3": 0
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 1107,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 1107,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 813,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 813,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 737,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 737,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 714,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 714,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 0,
+          "C2": 0,
+          "C3": 0
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 946,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 946,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 987,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 987,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 0,
+          "C2": 0,
+          "C3": 0
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 1283,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 1283,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 925,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 925,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 930,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 930,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 912,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 912,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      },
+      {
+        "ex": {
+          "C1": 1,
+          "C2": 1,
+          "C3": 1
+        },
+        "changed_sql": {
+          "C2": false,
+          "C3": false
+        },
+        "cost": {
+          "C2": {
+            "total_tokens": 770,
+            "calls": 1,
+            "executions": 0
+          },
+          "C3": {
+            "total_tokens": 770,
+            "calls": 1,
+            "executions": 0
+          }
+        }
+      }
+    ],
+    "localization": [
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "positive",
+        "authorized": "positive"
+      },
+      {
+        "truth": "positive",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "positive",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "indeterminate",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "indeterminate",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "indeterminate",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "negative",
+        "authorized": "negative"
+      },
+      {
+        "truth": "negative",
+        "suspected": "positive",
+        "authorized": "negative"
+      }
+    ],
+    "preservation_one_case": [
+      {
+        "C1": "valid",
+        "C2": "valid",
+        "C3": "valid"
+      },
+      {
+        "C1": "invalid",
+        "C2": "valid",
+        "C3": "valid"
+      },
+      {
+        "C1": "valid",
+        "C2": "valid",
+        "C3": "valid"
+      }
+    ]
+  },
+  "decision_cohort": {
+    "cases": [
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "indeterminate",
+          "sql_initial": "indeterminate",
+          "sql_final": "indeterminate"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "indeterminate",
+          "sql_initial": "indeterminate",
+          "sql_final": "indeterminate"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "positive",
+          "sql_initial": "positive",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "positive",
+          "sql_initial": "positive",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "indeterminate",
+          "plan": "indeterminate",
+          "sql_initial": "indeterminate",
+          "sql_final": "indeterminate"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "positive",
+          "sql_initial": "positive",
+          "sql_final": "positive"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "indeterminate",
+          "sql_initial": "indeterminate",
+          "sql_final": "indeterminate"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "positive",
+          "sql_initial": "positive",
+          "sql_final": "positive"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "indeterminate",
+          "sql_initial": "indeterminate",
+          "sql_final": "indeterminate"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "indeterminate",
+          "sql_initial": "indeterminate",
+          "sql_final": "indeterminate"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      },
+      {
+        "artifacts": {
+          "selection": "negative",
+          "plan": "negative",
+          "sql_initial": "negative",
+          "sql_final": "negative"
+        }
+      }
+    ],
+    "minimum_positive_cases": 8,
+    "minimum_reviewable_controls": 8,
+    "deterministic_authorizations": 0,
+    "evaluated_repair_pairs": 0,
+    "reserve_opened": false
+  },
+  "source_sha256": {
+    "d3_execucao_real_001/offline/results/scored/scores.json": "88801332c6e5f1ec7b8020fb5c97d1ef7f59efc88b5e298bebc7bd12771d6426",
+    "d3_execucao_real_001/offline/results/scored/normalized_ledger.json": "773dd332515a1c91a6893b7bd8f4dce899b26912b17231fa0b928f72ec2b37f8",
+    "d3_localizacao_recebida_001/comparison.json": "d7f73464cd867612f87c918971ed4659c13fb296b4ebe620dc99830b6b36d27e",
+    "d3_preservacao_recebida_001/transitions.json": "9b17481819ea21593d6c0721f157bc5ef1446f84df70b8ae54ebc849f9a41df0",
+    "d3_lote_decisao_fechamento_001/referencia_humana.json": "d43c36bf4e6145c16c08351ecfff9d104402630d7b2bce225537ab1173ee1b9b",
+    "d3_lote_decisao_fechamento_001/decisao.json": "091bf4973742a21e22baec790bc3234a1215ddbd32caa33164eaa8beccd3c20b",
+    "d3_lote_decisao_c1_001/offline/auditoria_c1.json": "37bd35669416db2c4bbb9b96a79f0bab7b3f76a04b1a8e41a65b1f5e429f326a"
+  }
+}

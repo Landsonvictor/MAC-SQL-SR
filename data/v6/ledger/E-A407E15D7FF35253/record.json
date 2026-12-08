@@ -1,0 +1,115 @@
+{
+  "case_id": "E-A407E15D7FF35253",
+  "initial_sha256": "69a2b31c6cfe6a1ea3f46158cf643c1eb6b37690f6d951f17614719d068b47f4",
+  "order": [
+    "generic",
+    "selective"
+  ],
+  "physical_stages": [
+    "diagnosis"
+  ],
+  "arms": {
+    "generic": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 407,
+          "output_tokens": 152,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 16.569500394999977,
+        "logical_elapsed_seconds": 16.569500995,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1857,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 152,
+              "prompt_tokens": 407,
+              "total_tokens": 559,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.56643819499999
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id=(SELECT id FROM vaults WHERE id='V-C')",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    },
+    "selective": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 407,
+          "output_tokens": 152,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 0.002855100000033417,
+        "logical_elapsed_seconds": 16.56927289500001,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1857,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 152,
+              "prompt_tokens": 407,
+              "total_tokens": 559,
+              "completion_tokens_details": null
+            },
+            "seconds": 9.099999999762076e-06
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id=(SELECT id FROM vaults WHERE id='V-C')",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "stage": "repair",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 232,
+    "prompt_tokens": 679,
+    "total_tokens": 911,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter the samples table by joining with the gardens table where the garden id matches 'G-02' and select the sample id.\",\n      \"sql\": \"SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\"\n    },\n    \"justification\": \"The original plan incorrectly used the label column for the garden identifier 'G-02'. The correct approach is to filter by the gardens.id column.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\",\n    \"justification\": \"Corrected the SQL to join samples and gardens on the garden_id and filter by the specific garden identifier 'G-02' using the id column.\"\n  }\n}",
+  "dispatch_monotonic_seconds": 176.67770566,
+  "dispatch_epoch_ns": 1796593662579574160,
+  "queue_wait_seconds": 14.08610586200001,
+  "provider_seconds": 2.830245605000016
+}

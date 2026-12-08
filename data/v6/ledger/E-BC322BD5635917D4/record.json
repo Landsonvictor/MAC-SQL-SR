@@ -1,0 +1,205 @@
+{
+  "case_id": "E-BC322BD5635917D4",
+  "initial_sha256": "e49b58e08ef75d648e65c0c1bd7a3672226386ccc9612d055cb4484f1d675b35",
+  "order": [
+    "generic",
+    "selective"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "generic": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1217,
+          "output_tokens": 521,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 28.642121866000025,
+        "logical_elapsed_seconds": 28.642122066000013,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1906,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 252,
+              "prompt_tokens": 426,
+              "total_tokens": 678,
+              "completion_tokens_details": null
+            },
+            "seconds": 12.294475453000018
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4660,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 269,
+              "prompt_tokens": 791,
+              "total_tokens": 1060,
+              "completion_tokens_details": null
+            },
+            "seconds": 16.340817114000004
+          }
+        ]
+      },
+      "sql_final": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.label='G-04') AND s.element='O'",
+      "changed": [],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Identify the garden with ID 'G-04' and retrieve all samples associated with that garden where the element is 'oxygen'.\",\n      \"sql\": \"SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\"\n    },\n    \"justification\": \"The previous plan incorrectly assumed 'G-04' was a label value (which must be 'open' or 'closed') rather than an identifier. The filter for 'oxygen' was also ambiguous; using the full name 'oxygen' is safer unless schema metadata confirms 'O' as the code.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\",\n    \"justification\": \"Updated to use the correct identifier 'G-04' for the garden and the full string 'oxygen' for the element filter, ensuring compatibility with the schema and the user's request.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Identify the garden with ID 'G-04' and retrieve all samples associated with that garden where the element is 'oxygen'.",
+          "sql": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+        },
+        "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+      },
+      "checked_proposal": {
+        "plan": "Identify the garden with ID 'G-04' and retrieve all samples associated with that garden where the element is 'oxygen'.\n\n```sql\nSELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\n```",
+        "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'",
+        "sql_initial": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "plan",
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The previous plan incorrectly assumed 'G-04' was a label value (which must be 'open' or 'closed') rather than an identifier. The filter for 'oxygen' was also ambiguous; using the full name 'oxygen' is safer unless schema metadata confirms 'O' as the code.",
+            "changed_parents": [],
+            "previous_version": "984949d3a05cbda8b7f4242ab9a4d1f4cfdb392301971ab6693833eac5bf5713",
+            "dependency_versions": [
+              [
+                "intent",
+                "cbc88cb2d9066b0b5250c87176285b79da8a75ddc0600827feb3bdad23b7cbbc"
+              ],
+              [
+                "selection",
+                "47b1edceadb394cb3402002764c7f60c438a99a888e67664d70df2c5e8eee752"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "selective": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1106,
+          "output_tokens": 387,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 15.35338697200001,
+        "logical_elapsed_seconds": 27.647839325000007,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1906,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 252,
+              "prompt_tokens": 426,
+              "total_tokens": 678,
+              "completion_tokens_details": null
+            },
+            "seconds": 9.900000009110954e-06
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 3189,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 135,
+              "prompt_tokens": 680,
+              "total_tokens": 815,
+              "completion_tokens_details": null
+            },
+            "seconds": 15.346462171999974
+          }
+        ]
+      },
+      "sql_final": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.label='G-04') AND s.element='O'",
+      "changed": [],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\",\n    \"justification\": \"The original query incorrectly filtered by garden label 'G-04' which is not in the allowed set ['open', 'closed'], and used an ambiguous 'O' for oxygen. The query is updated to filter by the specific garden ID 'G-04' and the full element name 'oxygen' to align with standard data representation.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "sql_final",
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The original query incorrectly filtered by garden label 'G-04' which is not in the allowed set ['open', 'closed'], and used an ambiguous 'O' for oxygen. The query is updated to filter by the specific garden ID 'G-04' and the full element name 'oxygen' to align with standard data representation.",
+            "changed_parents": [],
+            "previous_version": "5bc3d7cc696333706d4f96c07f58f5c98a852b79badfad6d0a073e086ca00a54",
+            "dependency_versions": [
+              [
+                "intent",
+                "cbc88cb2d9066b0b5250c87176285b79da8a75ddc0600827feb3bdad23b7cbbc"
+              ],
+              [
+                "selection",
+                "47b1edceadb394cb3402002764c7f60c438a99a888e67664d70df2c5e8eee752"
+              ],
+              [
+                "sql_initial",
+                "5a4269786ea8039e3a215395265cfd14fad515e529e948d42bdc4ecaa2406734"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

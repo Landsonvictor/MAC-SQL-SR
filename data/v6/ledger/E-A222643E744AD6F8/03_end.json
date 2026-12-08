@@ -1,0 +1,15 @@
+{
+  "stage": "repair",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 570,
+    "total_tokens": 676,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins b JOIN vaults v ON b.vault_id = v.id WHERE v.id = 'V-A' AND b.temperature = 'hot'\",\n    \"justification\": \"The original query incorrectly filtered the vault status by the identifier 'V-A'. The corrected query joins bins with vaults and filters by the vault identifier 'V-A' directly, while maintaining the temperature filter.\"\n  }\n}",
+  "dispatch_monotonic_seconds": 96.581840243,
+  "dispatch_epoch_ns": 1796593582483710043,
+  "queue_wait_seconds": 14.700442684999999,
+  "provider_seconds": 1.3555994909999924
+}

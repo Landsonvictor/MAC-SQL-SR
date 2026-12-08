@@ -1,0 +1,2717 @@
+{
+  "denominator": 16,
+  "items": [
+    {
+      "case_id": "E-A222643E744AD6F8",
+      "initial_sha256": "c6ad732862461a89eaf80fe0c5dc7b92e359a7a5c959a533903538a185719763",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "generic": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1104,
+              "output_tokens": 337,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 17.34521952,
+            "logical_elapsed_seconds": 17.34522002,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1899,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 149,
+                  "prompt_tokens": 423,
+                  "total_tokens": 572,
+                  "completion_tokens_details": null
+                },
+                "seconds": 1.1278104570000096
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4198,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 188,
+                  "prompt_tokens": 681,
+                  "total_tokens": 869,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.210678162999997
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.status='V-A') AND b.temperature='hot'",
+          "changed": [],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of bins where the vault_id matches the identifier 'V-A' and the temperature is 'hot'.\",\n      \"sql\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'\"\n    },\n    \"justification\": \"The original plan incorrectly filtered by vault status instead of the vault identifier 'V-A'. The updated plan correctly targets the vault_id column.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'\",\n    \"justification\": \"The previous SQL incorrectly used a subquery on the status column. The corrected SQL directly filters by the vault_id identifier as requested.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Count the number of bins where the vault_id matches the identifier 'V-A' and the temperature is 'hot'.",
+              "sql": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'"
+            },
+            "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'"
+          },
+          "checked_proposal": {
+            "plan": "Count the number of bins where the vault_id matches the identifier 'V-A' and the temperature is 'hot'.\n\n```sql\nSELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'\n```",
+            "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'",
+            "sql_initial": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-A' AND temperature = 'hot'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "plan",
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The original plan incorrectly filtered by vault status instead of the vault identifier 'V-A'. The updated plan correctly targets the vault_id column.",
+                "changed_parents": [],
+                "previous_version": "0b4c690ddae2f4b7a0d54fe2a36b1b388fa579c82e400b42aadf351b63fc62ba",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "97b3389394398ad9728eb6a9e862000a0543e5c6123a07247ae6681fef1da5dd"
+                  ],
+                  [
+                    "selection",
+                    "f303333a1f5b5c8b3f54d1ab4010b748194f3657e7f95e13ee1af3f74ce1bf02"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "selective": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 993,
+              "output_tokens": 255,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 16.081716475000007,
+            "logical_elapsed_seconds": 17.209506632,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1899,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 149,
+                  "prompt_tokens": 423,
+                  "total_tokens": 572,
+                  "completion_tokens_details": null
+                },
+                "seconds": 1.039999999363772e-05
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 2727,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 106,
+                  "prompt_tokens": 570,
+                  "total_tokens": 676,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.075099375000008
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.status='V-A') AND b.temperature='hot'",
+          "changed": [],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins b JOIN vaults v ON b.vault_id = v.id WHERE v.id = 'V-A' AND b.temperature = 'hot'\",\n    \"justification\": \"The original query incorrectly filtered the vault status by the identifier 'V-A'. The corrected query joins bins with vaults and filters by the vault identifier 'V-A' directly, while maintaining the temperature filter.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT COUNT(*) FROM bins b JOIN vaults v ON b.vault_id = v.id WHERE v.id = 'V-A' AND b.temperature = 'hot'"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT COUNT(*) FROM bins b JOIN vaults v ON b.vault_id = v.id WHERE v.id = 'V-A' AND b.temperature = 'hot'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "sql_final",
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The original query incorrectly filtered the vault status by the identifier 'V-A'. The corrected query joins bins with vaults and filters by the vault identifier 'V-A' directly, while maintaining the temperature filter.",
+                "changed_parents": [],
+                "previous_version": "b958ddeb4bdbf960ab465c3a3146c8d8c7b830b3e0473aed52261cc6e65b43b9",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "97b3389394398ad9728eb6a9e862000a0543e5c6123a07247ae6681fef1da5dd"
+                  ],
+                  [
+                    "selection",
+                    "f303333a1f5b5c8b3f54d1ab4010b748194f3657e7f95e13ee1af3f74ce1bf02"
+                  ],
+                  [
+                    "sql_initial",
+                    "a1edfc01db8e5379bfd88bb0fa794b9b4cf7274077f244df5e6abe9a08046386"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-456D044BC1F49414",
+      "initial_sha256": "195b673e05d056a5a720044f5c7878fbe77b0bf1d15d1342ff42cd4b21f51473",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 410,
+              "output_tokens": 214,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 18.110359326999998,
+            "logical_elapsed_seconds": 18.110359927000005,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1875,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 214,
+                  "prompt_tokens": 410,
+                  "total_tokens": 624,
+                  "completion_tokens_details": null
+                },
+                "seconds": 18.107235927000005
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=id)=garden_id",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 410,
+              "output_tokens": 214,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.002682100000001242,
+            "logical_elapsed_seconds": 18.109901127,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1875,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 214,
+                  "prompt_tokens": 410,
+                  "total_tokens": 624,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.399999996162478e-06
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=id)=garden_id",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-A3BAF3D7A1D8C4FE",
+      "initial_sha256": "d0312d2082afe6ed39782f9d2d95c4a459474d7fcb0fe93d264591d5a95313d5",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 413,
+              "output_tokens": 136,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 14.020636308000007,
+            "logical_elapsed_seconds": 14.020637507999993,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1878,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 136,
+                  "prompt_tokens": 413,
+                  "total_tokens": 549,
+                  "completion_tokens_details": null
+                },
+                "seconds": 14.016845907999993
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE id='V-D')=vault_id AND temperature='warm'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 413,
+              "output_tokens": 136,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.003710500000011052,
+            "logical_elapsed_seconds": 14.020530808000004,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1878,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 136,
+                  "prompt_tokens": 413,
+                  "total_tokens": 549,
+                  "completion_tokens_details": null
+                },
+                "seconds": 1.100000000064938e-05
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE id='V-D')=vault_id AND temperature='warm'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-DDC012F8A7865584",
+      "initial_sha256": "ba2ca4b9a202255eae012c04e2f0a6d2332877ff6db7d203e80945e369742b68",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "selective": {
+          "status": "accepted",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 978,
+              "output_tokens": 246,
+              "attempts": 1,
+              "executions": 1
+            },
+            "elapsed_seconds": 32.42866043000001,
+            "logical_elapsed_seconds": 32.428660630000024,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1878,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 160,
+                  "prompt_tokens": 410,
+                  "total_tokens": 570,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.197176761999998
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 2766,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 86,
+                  "prompt_tokens": 568,
+                  "total_tokens": 654,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.215349068999984
+              },
+              {
+                "stage": "execution",
+                "seconds": 0.007134098999983962
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM samples WHERE garden_id = 'G-02'",
+          "changed": [
+            "sql_final",
+            "result"
+          ],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT id FROM samples WHERE garden_id = 'G-02'\",\n    \"justification\": \"The previous query incorrectly attempted to filter by the label column using the garden ID. Since the garden ID is 'G-02', it should be used directly against the garden_id foreign key in the samples table.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT id FROM samples WHERE garden_id = 'G-02'"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT id FROM samples WHERE garden_id = 'G-02'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The previous query incorrectly attempted to filter by the label column using the garden ID. Since the garden ID is 'G-02', it should be used directly against the garden_id foreign key in the samples table.",
+                "changed_parents": [],
+                "previous_version": "925ae8277273c72dec04ba87ff04dc8474a7f3e577273c74bd8a64b166802fc0",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "1761a09c75c8e609453ad185b9ae9ab3302d1d0f1eebbf35b7dfe76d2801bfab"
+                  ],
+                  [
+                    "selection",
+                    "c21a66a71fffceab6dc28a2ca9f8535d3e6718e7765d767ad027f334ec604590"
+                  ],
+                  [
+                    "sql_initial",
+                    "1f3eb996249693c6a13079842691e9339f37f8fa7e646a570d2ad7b017aa3e3f"
+                  ]
+                ]
+              },
+              {
+                "artifact_id": "result",
+                "action": "recompute",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Read-only recomputation."
+                },
+                "justification": "Recompute from current SQL",
+                "changed_parents": [
+                  "sql_final"
+                ],
+                "previous_version": "96fd23c081cd32dcebbba5e4ba9c753a832ed648bf841ab373310194c668f4b7",
+                "dependency_versions": [
+                  [
+                    "sql_final",
+                    "9fd588b4a25be193b5bc39adcbf14c5e9f8a6c75983a01ad1d03c72f6308c01b"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "generic": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1089,
+              "output_tokens": 392,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 16.931981667000002,
+            "logical_elapsed_seconds": 33.129138428999994,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1878,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 160,
+                  "prompt_tokens": 410,
+                  "total_tokens": 570,
+                  "completion_tokens_details": null
+                },
+                "seconds": 1.059999999597494e-05
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4237,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 232,
+                  "prompt_tokens": 679,
+                  "total_tokens": 911,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.92555866699999
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=label)=garden_id",
+          "changed": [],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter the samples table by joining with the gardens table where the garden id matches 'G-02' and select the sample id.\",\n      \"sql\": \"SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\"\n    },\n    \"justification\": \"The original plan incorrectly used the label column for the garden identifier 'G-02'. The correct approach is to filter by the gardens.id column.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\",\n    \"justification\": \"Corrected the SQL to join samples and gardens on the garden_id and filter by the specific garden identifier 'G-02' using the id column.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Filter the samples table by joining with the gardens table where the garden id matches 'G-02' and select the sample id.",
+              "sql": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'"
+            },
+            "sql_final": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'"
+          },
+          "checked_proposal": {
+            "plan": "Filter the samples table by joining with the gardens table where the garden id matches 'G-02' and select the sample id.\n\n```sql\nSELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'\n```",
+            "sql_final": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'",
+            "sql_initial": "SELECT T1.id FROM samples AS T1 JOIN gardens AS T2 ON T1.garden_id = T2.id WHERE T2.id = 'G-02'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "plan",
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The original plan incorrectly used the label column for the garden identifier 'G-02'. The correct approach is to filter by the gardens.id column.",
+                "changed_parents": [],
+                "previous_version": "be49dc8ad75d2dafc836872ecbbefbb0f903ab7b936a0e90d5db110f057d6ddc",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "1761a09c75c8e609453ad185b9ae9ab3302d1d0f1eebbf35b7dfe76d2801bfab"
+                  ],
+                  [
+                    "selection",
+                    "c21a66a71fffceab6dc28a2ca9f8535d3e6718e7765d767ad027f334ec604590"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-FE4F526311D5D724",
+      "initial_sha256": "0923a67040ea03035ff3af01462a57f5d2c911c4d53e98a9232c979319c7bcee",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "generic": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1215,
+              "output_tokens": 429,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 30.823568061000003,
+            "logical_elapsed_seconds": 30.823568361000014,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1911,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 252,
+                  "prompt_tokens": 425,
+                  "total_tokens": 677,
+                  "completion_tokens_details": null
+                },
+                "seconds": 15.040052400000008
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4600,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 177,
+                  "prompt_tokens": 790,
+                  "total_tokens": 967,
+                  "completion_tokens_details": null
+                },
+                "seconds": 15.777135661000017
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.label='G-01')",
+          "changed": [],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of samples associated with the garden identified as 'G-01'.\",\n      \"sql\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'\"\n    },\n    \"justification\": \"The original plan incorrectly filtered by garden label instead of the garden identifier 'G-01' and assumed an unsupported 'C' element filter. The revised plan directly counts samples linked to the specified garden ID.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'\",\n    \"justification\": \"The query was updated to match the corrected plan, removing the invalid label filter and the unsupported element filter.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Count the number of samples associated with the garden identified as 'G-01'.",
+              "sql": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'"
+            },
+            "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'"
+          },
+          "checked_proposal": {
+            "plan": "Count the number of samples associated with the garden identified as 'G-01'.\n\n```sql\nSELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'\n```",
+            "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'",
+            "sql_initial": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-01'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "plan",
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The original plan incorrectly filtered by garden label instead of the garden identifier 'G-01' and assumed an unsupported 'C' element filter. The revised plan directly counts samples linked to the specified garden ID.",
+                "changed_parents": [],
+                "previous_version": "49af00de2ebbbf39166174314c2ff23a7e0a09b120c4a2488fac8b42c5de01fe",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "aff15b60dc099c22c1d2ecadc78c570fe0df5ea615764a94cf629097035ed3c6"
+                  ],
+                  [
+                    "selection",
+                    "7e180d16e17e4ab0bdc99b8f57a7d9d0d4543fdfcf232df25785f3ab9b63ba89"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "selective": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1104,
+              "output_tokens": 368,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 16.928054505999995,
+            "logical_elapsed_seconds": 31.968086905999996,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1911,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 252,
+                  "prompt_tokens": 425,
+                  "total_tokens": 677,
+                  "completion_tokens_details": null
+                },
+                "seconds": 4.490000000600958e-05
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 3129,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 116,
+                  "prompt_tokens": 679,
+                  "total_tokens": 795,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.921770605999995
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.label='G-01')",
+          "changed": [],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-01' AND s.element = 'carbon'\",\n    \"justification\": \"The original query incorrectly filtered by garden label using an identifier and used an unsupported abbreviation for the element. The corrected query joins the tables to filter by the garden identifier 'G-01' and uses the full string 'carbon' for the element filter.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT COUNT(*) FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-01' AND s.element = 'carbon'"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT COUNT(*) FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-01' AND s.element = 'carbon'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "sql_final",
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The original query incorrectly filtered by garden label using an identifier and used an unsupported abbreviation for the element. The corrected query joins the tables to filter by the garden identifier 'G-01' and uses the full string 'carbon' for the element filter.",
+                "changed_parents": [],
+                "previous_version": "4b1f0ede871efcf6489f28616ca8fd92ee6bfa3dc0d7eae3b3a8e4d622dda6c6",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "aff15b60dc099c22c1d2ecadc78c570fe0df5ea615764a94cf629097035ed3c6"
+                  ],
+                  [
+                    "selection",
+                    "7e180d16e17e4ab0bdc99b8f57a7d9d0d4543fdfcf232df25785f3ab9b63ba89"
+                  ],
+                  [
+                    "sql_initial",
+                    "0e52332d02fde8cd6ff75157b95cc4433cd1fcbe99c87a777ef5cf480d7dc364"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-4EE14C1FD194910B",
+      "initial_sha256": "75a73bd6dbecff3efa1e42cb1b2fc774b1ddde2fa40cc45ab10e85bf74467be1",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 413,
+              "output_tokens": 130,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 14.64019714699998,
+            "logical_elapsed_seconds": 14.640197846999996,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1878,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 130,
+                  "prompt_tokens": 413,
+                  "total_tokens": 543,
+                  "completion_tokens_details": null
+                },
+                "seconds": 14.637099247000009
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=id)",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 413,
+              "output_tokens": 130,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.0030680000000131713,
+            "logical_elapsed_seconds": 14.640149946999998,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1878,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 130,
+                  "prompt_tokens": 413,
+                  "total_tokens": 543,
+                  "completion_tokens_details": null
+                },
+                "seconds": 8.900000011635711e-06
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=id)",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-A407E15D7FF35253",
+      "initial_sha256": "69a2b31c6cfe6a1ea3f46158cf643c1eb6b37690f6d951f17614719d068b47f4",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 407,
+              "output_tokens": 152,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 16.569500394999977,
+            "logical_elapsed_seconds": 16.569500995,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1857,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 152,
+                  "prompt_tokens": 407,
+                  "total_tokens": 559,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.56643819499999
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id=(SELECT id FROM vaults WHERE id='V-C')",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 407,
+              "output_tokens": 152,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.002855100000033417,
+            "logical_elapsed_seconds": 16.56927289500001,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1857,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 152,
+                  "prompt_tokens": 407,
+                  "total_tokens": 559,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.099999999762076e-06
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id=(SELECT id FROM vaults WHERE id='V-C')",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-8B64441C516B64AE",
+      "initial_sha256": "01c5f07149a09911e04f900ab6473cb1a21a047679f3b8754fe6de625108379e",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 417,
+              "output_tokens": 175,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 20.011501475999978,
+            "logical_elapsed_seconds": 20.011502275999987,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1905,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 175,
+                  "prompt_tokens": 417,
+                  "total_tokens": 592,
+                  "completion_tokens_details": null
+                },
+                "seconds": 20.00802437599998
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03')) AND element='N'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 417,
+              "output_tokens": 175,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.003074900000001435,
+            "logical_elapsed_seconds": 20.011080275999973,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1905,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 175,
+                  "prompt_tokens": 417,
+                  "total_tokens": 592,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.599999998499698e-06
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03')) AND element='N'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-DBFD22D65229E07D",
+      "initial_sha256": "b6d617d8fa256e8f45b181dd4f4a48a893f2889d0176fa6af3a4c43dd53f5d91",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "generic": {
+          "status": "accepted",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1089,
+              "output_tokens": 372,
+              "attempts": 1,
+              "executions": 1
+            },
+            "elapsed_seconds": 28.190780122000035,
+            "logical_elapsed_seconds": 28.190780322000023,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1861,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 166,
+                  "prompt_tokens": 407,
+                  "total_tokens": 573,
+                  "completion_tokens_details": null
+                },
+                "seconds": 11.695429611999998
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4232,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 206,
+                  "prompt_tokens": 682,
+                  "total_tokens": 888,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.464021409999987
+              },
+              {
+                "stage": "execution",
+                "seconds": 0.008646699999985685
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'",
+          "changed": [
+            "plan",
+            "sql_initial",
+            "sql_final",
+            "result"
+          ],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of records in the bins table where the vault_id matches the vault with the identifier 'V-C'.\",\n      \"sql\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'\"\n    },\n    \"justification\": \"The original plan and SQL incorrectly filtered by vault status instead of the vault identifier. The correct approach is to filter the bins table directly by the vault_id column using the provided identifier 'V-C'.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'\",\n    \"justification\": \"The previous SQL attempted to perform a subquery on the status column, which is invalid for the identifier 'V-C'. Filtering directly on the vault_id column is the correct way to count bins for a specific vault.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Count the number of records in the bins table where the vault_id matches the vault with the identifier 'V-C'.",
+              "sql": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'"
+            },
+            "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'"
+          },
+          "checked_proposal": {
+            "plan": "Count the number of records in the bins table where the vault_id matches the vault with the identifier 'V-C'.\n\n```sql\nSELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'\n```",
+            "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'",
+            "sql_initial": "SELECT COUNT(*) FROM bins WHERE vault_id = 'V-C'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The original plan and SQL incorrectly filtered by vault status instead of the vault identifier. The correct approach is to filter the bins table directly by the vault_id column using the provided identifier 'V-C'.",
+                "changed_parents": [],
+                "previous_version": "a86111a8a7d2fa4ac002209493aca315d2c7686f58d03b67919f87c7c7ddbe39",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "2fb043893ddd7a8a5b2dc94959a1f28dcd6f0067e1ab7e440c14cee55be9327f"
+                  ],
+                  [
+                    "selection",
+                    "321fc80bd5372a3901248419bbed40bb16f27eb1bc03c4ee7a1821b506b9c7db"
+                  ]
+                ]
+              },
+              {
+                "artifact_id": "sql_initial",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Initial SQL follows the validated binding and SQL-backed plan."
+                },
+                "justification": "Deterministic extraction of the final SQL block from the changed plan.",
+                "changed_parents": [
+                  "plan"
+                ],
+                "previous_version": "0baf41af435ee8f4ca246bae358186498195d02d0abcdc170f0e15da86a403b4",
+                "dependency_versions": [
+                  [
+                    "plan",
+                    "f695dd101139d68e5d40f5f021e3907dbd2cef1e57308e3b5510d2bf34858ee6"
+                  ]
+                ]
+              },
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The previous SQL attempted to perform a subquery on the status column, which is invalid for the identifier 'V-C'. Filtering directly on the vault_id column is the correct way to count bins for a specific vault.",
+                "changed_parents": [
+                  "sql_initial"
+                ],
+                "previous_version": "e059bdd680f689530e2cc9e0a1c3411ac477cc58dce92dc48e8245129dab0399",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "2fb043893ddd7a8a5b2dc94959a1f28dcd6f0067e1ab7e440c14cee55be9327f"
+                  ],
+                  [
+                    "selection",
+                    "321fc80bd5372a3901248419bbed40bb16f27eb1bc03c4ee7a1821b506b9c7db"
+                  ],
+                  [
+                    "sql_initial",
+                    "5d47b9d7ec07738a2b0f1dcf9dfbfdb25d609597e2d185e3a3cb6fcb5f74fdfd"
+                  ]
+                ]
+              },
+              {
+                "artifact_id": "result",
+                "action": "recompute",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Read-only recomputation."
+                },
+                "justification": "Recompute from current SQL",
+                "changed_parents": [
+                  "sql_final"
+                ],
+                "previous_version": "352db4f44e1a1aeb42913cbe16985ce1eeb73778c2565bf7dd5d392ab18fe3c6",
+                "dependency_versions": [
+                  [
+                    "sql_final",
+                    "747b09fbb57cf642a7ffeaeccd0ad4fa451521b584a5f51822c681c6fe161df9"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "selective": {
+          "status": "accepted",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 978,
+              "output_tokens": 249,
+              "attempts": 1,
+              "executions": 1
+            },
+            "elapsed_seconds": 17.073230642999988,
+            "logical_elapsed_seconds": 28.768626855000036,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1861,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 166,
+                  "prompt_tokens": 407,
+                  "total_tokens": 573,
+                  "completion_tokens_details": null
+                },
+                "seconds": 1.0900000006586197e-05
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 2761,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 83,
+                  "prompt_tokens": 571,
+                  "total_tokens": 654,
+                  "completion_tokens_details": null
+                },
+                "seconds": 17.05616904300001
+              },
+              {
+                "stage": "execution",
+                "seconds": 0.00847840000000133
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id='V-C'",
+          "changed": [
+            "sql_final",
+            "result"
+          ],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM bins WHERE vault_id='V-C'\",\n    \"justification\": \"The original query incorrectly filtered the vaults table by status using the identifier 'V-C'. Since 'V-C' is the vault ID, the query should directly filter the bins table by vault_id.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id='V-C'"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT COUNT(*) FROM bins WHERE vault_id='V-C'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The original query incorrectly filtered the vaults table by status using the identifier 'V-C'. Since 'V-C' is the vault ID, the query should directly filter the bins table by vault_id.",
+                "changed_parents": [],
+                "previous_version": "e059bdd680f689530e2cc9e0a1c3411ac477cc58dce92dc48e8245129dab0399",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "2fb043893ddd7a8a5b2dc94959a1f28dcd6f0067e1ab7e440c14cee55be9327f"
+                  ],
+                  [
+                    "selection",
+                    "321fc80bd5372a3901248419bbed40bb16f27eb1bc03c4ee7a1821b506b9c7db"
+                  ],
+                  [
+                    "sql_initial",
+                    "0baf41af435ee8f4ca246bae358186498195d02d0abcdc170f0e15da86a403b4"
+                  ]
+                ]
+              },
+              {
+                "artifact_id": "result",
+                "action": "recompute",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Read-only recomputation."
+                },
+                "justification": "Recompute from current SQL",
+                "changed_parents": [
+                  "sql_final"
+                ],
+                "previous_version": "352db4f44e1a1aeb42913cbe16985ce1eeb73778c2565bf7dd5d392ab18fe3c6",
+                "dependency_versions": [
+                  [
+                    "sql_final",
+                    "b4dee8f55e1898573bd53ccd16b8a8cd6f9da234c2fd26051f8e4662fd65ac7c"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-5926363FE6A11024",
+      "initial_sha256": "935fcd3f0e6a08ab89452a5cc9f7f6a3dbed40e6c08c898b533494dc5a2be42c",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 426,
+              "output_tokens": 277,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 16.030443504999994,
+            "logical_elapsed_seconds": 16.030444805000002,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1903,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 277,
+                  "prompt_tokens": 426,
+                  "total_tokens": 703,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.025497105
+              }
+            ]
+          },
+          "sql_final": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.id='G-04') AND s.element='O'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 426,
+              "output_tokens": 277,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.0039126010000245515,
+            "logical_elapsed_seconds": 16.029390806000038,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1903,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 277,
+                  "prompt_tokens": 426,
+                  "total_tokens": 703,
+                  "completion_tokens_details": null
+                },
+                "seconds": 1.020000001972221e-05
+              }
+            ]
+          },
+          "sql_final": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.id='G-04') AND s.element='O'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-05FE02883EC5C2E3",
+      "initial_sha256": "ad6f4b901708246452619e5d462b80806595711a2f9dce30f14ed8a155736196",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 423,
+              "output_tokens": 321,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 14.977687864000018,
+            "logical_elapsed_seconds": 14.977688463999982,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1895,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 321,
+                  "prompt_tokens": 423,
+                  "total_tokens": 744,
+                  "completion_tokens_details": null
+                },
+                "seconds": 14.97411746399996
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.id='V-A') AND b.temperature='hot'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 423,
+              "output_tokens": 321,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.0043868999999858715,
+            "logical_elapsed_seconds": 14.978483363999999,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1895,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 321,
+                  "prompt_tokens": 423,
+                  "total_tokens": 744,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.199999965403549e-06
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.id='V-A') AND b.temperature='hot'",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-DE2BA9C8CF2ED1DF",
+      "initial_sha256": "cf608aa582429a7e0d3651654cbf4ebcd66e59b8030eb015e14f66f7142debc4",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "selective": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1010,
+              "output_tokens": 289,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 31.57972973400001,
+            "logical_elapsed_seconds": 31.579730034000022,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1908,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 175,
+                  "prompt_tokens": 417,
+                  "total_tokens": 592,
+                  "completion_tokens_details": null
+                },
+                "seconds": 15.656485525999983
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 2835,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 114,
+                  "prompt_tokens": 593,
+                  "total_tokens": 707,
+                  "completion_tokens_details": null
+                },
+                "seconds": 15.916616508000004
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE label='G-03')) AND element='N'",
+          "changed": [],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03' OR alternate='G-03')) AND element='N'\",\n    \"justification\": \"The original query incorrectly filtered by 'label', which only accepts 'open' or 'closed'. The identifier 'G-03' must be matched against the 'id' or 'alternate' fields of the gardens table to correctly identify the target garden.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03' OR alternate='G-03')) AND element='N'"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03' OR alternate='G-03')) AND element='N'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "sql_final",
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The original query incorrectly filtered by 'label', which only accepts 'open' or 'closed'. The identifier 'G-03' must be matched against the 'id' or 'alternate' fields of the gardens table to correctly identify the target garden.",
+                "changed_parents": [],
+                "previous_version": "36dd13b97fe5f24fd251e14b8f54a475bb70f24a38ed77036761e2b171206e45",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "a25b4c68bdf2c68a20b5ac74e20bbf8cd5a1007f89108e7c72b7d360c750df4f"
+                  ],
+                  [
+                    "selection",
+                    "3ce7ee5704d5030f4e8d40780da7e97a315521bc4d5e8b4ef30cf9972833569a"
+                  ],
+                  [
+                    "sql_initial",
+                    "1a6f85c78bafe0c2fd77d20fd9e5048a33a81d57ca321ebc68e6676674c0bb64"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "generic": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1121,
+              "output_tokens": 382,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 19.607114224999975,
+            "logical_elapsed_seconds": 35.26357305099998,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1908,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 175,
+                  "prompt_tokens": 417,
+                  "total_tokens": 592,
+                  "completion_tokens_details": null
+                },
+                "seconds": 1.0900000006586197e-05
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4306,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 207,
+                  "prompt_tokens": 704,
+                  "total_tokens": 911,
+                  "completion_tokens_details": null
+                },
+                "seconds": 19.600850423999987
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE label='G-03')) AND element='N'",
+          "changed": [],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of samples where the element is 'nitrogen' and the garden_id corresponds to the garden with id 'G-03'.\",\n      \"sql\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'\"\n    },\n    \"justification\": \"The original plan incorrectly assumed 'G-03' was a label. Based on the schema, 'G-03' is the identifier for the garden, so we filter samples directly by garden_id.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'\",\n    \"justification\": \"Corrected the filter to use the garden_id directly as 'G-03' is the identifier, not a label.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Count the number of samples where the element is 'nitrogen' and the garden_id corresponds to the garden with id 'G-03'.",
+              "sql": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'"
+            },
+            "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'"
+          },
+          "checked_proposal": {
+            "plan": "Count the number of samples where the element is 'nitrogen' and the garden_id corresponds to the garden with id 'G-03'.\n\n```sql\nSELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'\n```",
+            "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'",
+            "sql_initial": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "plan",
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The original plan incorrectly assumed 'G-03' was a label. Based on the schema, 'G-03' is the identifier for the garden, so we filter samples directly by garden_id.",
+                "changed_parents": [],
+                "previous_version": "6142ffcf3c1f60bd3e180fff1249008256a2d891cfbf5168c76a1c806c549e87",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "a25b4c68bdf2c68a20b5ac74e20bbf8cd5a1007f89108e7c72b7d360c750df4f"
+                  ],
+                  [
+                    "selection",
+                    "3ce7ee5704d5030f4e8d40780da7e97a315521bc4d5e8b4ef30cf9972833569a"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-BC322BD5635917D4",
+      "initial_sha256": "e49b58e08ef75d648e65c0c1bd7a3672226386ccc9612d055cb4484f1d675b35",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "generic": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1217,
+              "output_tokens": 521,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 28.642121866000025,
+            "logical_elapsed_seconds": 28.642122066000013,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1906,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 252,
+                  "prompt_tokens": 426,
+                  "total_tokens": 678,
+                  "completion_tokens_details": null
+                },
+                "seconds": 12.294475453000018
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4660,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 269,
+                  "prompt_tokens": 791,
+                  "total_tokens": 1060,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.340817114000004
+              }
+            ]
+          },
+          "sql_final": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.label='G-04') AND s.element='O'",
+          "changed": [],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Identify the garden with ID 'G-04' and retrieve all samples associated with that garden where the element is 'oxygen'.\",\n      \"sql\": \"SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\"\n    },\n    \"justification\": \"The previous plan incorrectly assumed 'G-04' was a label value (which must be 'open' or 'closed') rather than an identifier. The filter for 'oxygen' was also ambiguous; using the full name 'oxygen' is safer unless schema metadata confirms 'O' as the code.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\",\n    \"justification\": \"Updated to use the correct identifier 'G-04' for the garden and the full string 'oxygen' for the element filter, ensuring compatibility with the schema and the user's request.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Identify the garden with ID 'G-04' and retrieve all samples associated with that garden where the element is 'oxygen'.",
+              "sql": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+            },
+            "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+          },
+          "checked_proposal": {
+            "plan": "Identify the garden with ID 'G-04' and retrieve all samples associated with that garden where the element is 'oxygen'.\n\n```sql\nSELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\n```",
+            "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'",
+            "sql_initial": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "plan",
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The previous plan incorrectly assumed 'G-04' was a label value (which must be 'open' or 'closed') rather than an identifier. The filter for 'oxygen' was also ambiguous; using the full name 'oxygen' is safer unless schema metadata confirms 'O' as the code.",
+                "changed_parents": [],
+                "previous_version": "984949d3a05cbda8b7f4242ab9a4d1f4cfdb392301971ab6693833eac5bf5713",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "cbc88cb2d9066b0b5250c87176285b79da8a75ddc0600827feb3bdad23b7cbbc"
+                  ],
+                  [
+                    "selection",
+                    "47b1edceadb394cb3402002764c7f60c438a99a888e67664d70df2c5e8eee752"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "selective": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1106,
+              "output_tokens": 387,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 15.35338697200001,
+            "logical_elapsed_seconds": 27.647839325000007,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1906,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 252,
+                  "prompt_tokens": 426,
+                  "total_tokens": 678,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.900000009110954e-06
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 3189,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 135,
+                  "prompt_tokens": 680,
+                  "total_tokens": 815,
+                  "completion_tokens_details": null
+                },
+                "seconds": 15.346462171999974
+              }
+            ]
+          },
+          "sql_final": "SELECT s.id FROM samples s WHERE s.garden_id=(SELECT x.id FROM gardens x WHERE x.label='G-04') AND s.element='O'",
+          "changed": [],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'\",\n    \"justification\": \"The original query incorrectly filtered by garden label 'G-04' which is not in the allowed set ['open', 'closed'], and used an ambiguous 'O' for oxygen. The query is updated to filter by the specific garden ID 'G-04' and the full element name 'oxygen' to align with standard data representation.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT s.id FROM samples s JOIN gardens g ON s.garden_id = g.id WHERE g.id = 'G-04' AND s.element = 'oxygen'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "sql_final",
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The original query incorrectly filtered by garden label 'G-04' which is not in the allowed set ['open', 'closed'], and used an ambiguous 'O' for oxygen. The query is updated to filter by the specific garden ID 'G-04' and the full element name 'oxygen' to align with standard data representation.",
+                "changed_parents": [],
+                "previous_version": "5bc3d7cc696333706d4f96c07f58f5c98a852b79badfad6d0a073e086ca00a54",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "cbc88cb2d9066b0b5250c87176285b79da8a75ddc0600827feb3bdad23b7cbbc"
+                  ],
+                  [
+                    "selection",
+                    "47b1edceadb394cb3402002764c7f60c438a99a888e67664d70df2c5e8eee752"
+                  ],
+                  [
+                    "sql_initial",
+                    "5a4269786ea8039e3a215395265cfd14fad515e529e948d42bdc4ecaa2406734"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-BA04A11726C3AC87",
+      "initial_sha256": "fd84b6fb7a977118d9f551ab79888b3e3b2edb49ef21644bd4cdacb122467129",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "selective": {
+          "status": "accepted",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 963,
+              "output_tokens": 229,
+              "attempts": 1,
+              "executions": 1
+            },
+            "elapsed_seconds": 32.539364965999994,
+            "logical_elapsed_seconds": 32.539365066000016,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1882,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 138,
+                  "prompt_tokens": 413,
+                  "total_tokens": 551,
+                  "completion_tokens_details": null
+                },
+                "seconds": 15.915803876999973
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 2679,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 91,
+                  "prompt_tokens": 550,
+                  "total_tokens": 641,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.60686339
+              },
+              {
+                "stage": "execution",
+                "seconds": 0.006746198999962871
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'",
+          "changed": [
+            "sql_final",
+            "result"
+          ],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'\",\n    \"justification\": \"The original query incorrectly attempted to filter the vaults table by status using the vault ID 'V-D'. Since the vault ID is already known, the query should directly filter the bins table by the vault_id column.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT id FROM bins WHERE vault_id = 'V-D' AND temperature = 'warm'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The original query incorrectly attempted to filter the vaults table by status using the vault ID 'V-D'. Since the vault ID is already known, the query should directly filter the bins table by the vault_id column.",
+                "changed_parents": [],
+                "previous_version": "058bab0a9accaa10bb07b99c2e4b3a44605e3d633f4e277c58aceefd55a51980",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "63adfb6e4b7e82aeafbc7e9826b76fc0aff5f47e2c6096b63c808cd42fde7620"
+                  ],
+                  [
+                    "selection",
+                    "5d33664aedd68ecf3b68ba6bdb00db072925ca0a7013e242742487bf3018bb6a"
+                  ],
+                  [
+                    "sql_initial",
+                    "2104bf8ed4607fe89bda93cdcd9f34e40f7287adab39f8af2974b7a943dbe7f2"
+                  ]
+                ]
+              },
+              {
+                "artifact_id": "result",
+                "action": "recompute",
+                "verdict": {
+                  "confirmed": true,
+                  "evidence": "Read-only recomputation."
+                },
+                "justification": "Recompute from current SQL",
+                "changed_parents": [
+                  "sql_final"
+                ],
+                "previous_version": "f1cabfb30d5d8a5d275d5008eaabda659cbd3e8c7b2e6552c5da76b4c13304d7",
+                "dependency_versions": [
+                  [
+                    "sql_final",
+                    "f789a25239dd341ecf3327b7f1fa34fe74e08dcf303c09dcb19aa3ccb7cb9d17"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "generic": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1074,
+              "output_tokens": 398,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 16.08998169900002,
+            "logical_elapsed_seconds": 32.005763075999994,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1882,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 138,
+                  "prompt_tokens": 413,
+                  "total_tokens": 551,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.999999974752427e-06
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4150,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 260,
+                  "prompt_tokens": 661,
+                  "total_tokens": 921,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.08346579900001
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE (SELECT id FROM vaults WHERE status='V-D')=vault_id AND temperature='warm'",
+          "changed": [],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter bins by the specified vault ID 'V-D' and the temperature status 'warm'.\",\n      \"sql\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\"\n    },\n    \"justification\": \"The original plan incorrectly used the vault status field for filtering by ID. The revised plan correctly joins the bins and vaults tables to filter by the specific vault ID and temperature.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\",\n    \"justification\": \"The original SQL query was logically flawed by attempting to filter vaults by status using an ID value. The corrected query uses a JOIN to properly associate bins with the specific vault ID 'V-D' and filters by the 'warm' temperature.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Filter bins by the specified vault ID 'V-D' and the temperature status 'warm'.",
+              "sql": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'"
+            },
+            "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'"
+          },
+          "checked_proposal": {
+            "plan": "Filter bins by the specified vault ID 'V-D' and the temperature status 'warm'.\n\n```sql\nSELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\n```",
+            "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'",
+            "sql_initial": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "plan",
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The original plan incorrectly used the vault status field for filtering by ID. The revised plan correctly joins the bins and vaults tables to filter by the specific vault ID and temperature.",
+                "changed_parents": [],
+                "previous_version": "3086694b80dc26d2d94072aa0abce13022eaab9991303f5995dc03bbfd103472",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "63adfb6e4b7e82aeafbc7e9826b76fc0aff5f47e2c6096b63c808cd42fde7620"
+                  ],
+                  [
+                    "selection",
+                    "5d33664aedd68ecf3b68ba6bdb00db072925ca0a7013e242742487bf3018bb6a"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-D5BAA978983B6369",
+      "initial_sha256": "a7d51045e6ff30b6e21a168f858ae959ae22ee8c9088c1e0f7e0c7fb44310de4",
+      "order": [
+        "generic",
+        "selective"
+      ],
+      "physical_stages": [
+        "diagnosis"
+      ],
+      "arms": {
+        "generic": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 425,
+              "output_tokens": 284,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 16.385678658000018,
+            "logical_elapsed_seconds": 16.38567925800004,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1908,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 284,
+                  "prompt_tokens": 425,
+                  "total_tokens": 709,
+                  "completion_tokens_details": null
+                },
+                "seconds": 16.382185558000003
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.id='G-01')",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        },
+        "selective": {
+          "status": "unchanged",
+          "reason": null,
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 1,
+              "input_tokens": 425,
+              "output_tokens": 284,
+              "attempts": 0,
+              "executions": 0
+            },
+            "elapsed_seconds": 0.003302999999959866,
+            "logical_elapsed_seconds": 16.385466957999995,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1908,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 284,
+                  "prompt_tokens": 425,
+                  "total_tokens": 709,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.299999987888441e-06
+              }
+            ]
+          },
+          "sql_final": "SELECT COUNT(*) FROM samples s WHERE s.element='C' AND s.garden_id=(SELECT g.id FROM gardens g WHERE g.id='G-01')",
+          "changed": [],
+          "proposal_raw": null,
+          "model_proposed": null,
+          "checked_proposal": null,
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": null,
+            "events": []
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E-775D096D0F0F15FA",
+      "initial_sha256": "1889564195256ac255d71be5caaa686519f50afb85bbd61b3d6bf1ef21a05ad5",
+      "order": [
+        "selective",
+        "generic"
+      ],
+      "physical_stages": [
+        "diagnosis",
+        "repair",
+        "repair"
+      ],
+      "arms": {
+        "selective": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 964,
+              "output_tokens": 239,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 31.632035763999966,
+            "logical_elapsed_seconds": 31.632036063999976,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1882,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 141,
+                  "prompt_tokens": 413,
+                  "total_tokens": 554,
+                  "completion_tokens_details": null
+                },
+                "seconds": 23.55306315400003
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 2717,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 98,
+                  "prompt_tokens": 551,
+                  "total_tokens": 649,
+                  "completion_tokens_details": null
+                },
+                "seconds": 8.072921409999935
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=status)",
+          "changed": [],
+          "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE id='V-B')\",\n    \"justification\": \"The original query incorrectly compared the vault identifier 'V-B' against the 'status' column. The corrected query matches 'V-B' against the 'id' column of the vaults table as specified in the schema evidence.\"\n  }\n}",
+          "model_proposed": {
+            "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE id='V-B')"
+          },
+          "checked_proposal": {
+            "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE id='V-B')"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "sql_final",
+            "events": [
+              {
+                "artifact_id": "sql_final",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "Verified identifier and preservation of the remaining SQL shape."
+                },
+                "justification": "The original query incorrectly compared the vault identifier 'V-B' against the 'status' column. The corrected query matches 'V-B' against the 'id' column of the vaults table as specified in the schema evidence.",
+                "changed_parents": [],
+                "previous_version": "4381b4bfe08e570a485978d377e896df2298254f4c5f8a15907013df511e3d35",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "b109f48524c89cea5ed72d7914303ee4c9b3a6bcdde4582a199d078df9733de3"
+                  ],
+                  [
+                    "selection",
+                    "20d599ba47e0582087a34ca2817d69231173eb077bc82b2a8b349c6bc4648034"
+                  ],
+                  [
+                    "sql_initial",
+                    "2b04f4a7d3cc8b2f7fce708b5d2c35ee2ad079755bf83e2e0d3aeee0aa31f862"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "generic": {
+          "status": "rejected",
+          "reason": "validation_failed",
+          "budget": {
+            "limits": {
+              "calls": 4,
+              "input_tokens": 24000,
+              "output_tokens": 2000,
+              "attempts": 1,
+              "executions": 4,
+              "seconds": 120
+            },
+            "used": {
+              "calls": 2,
+              "input_tokens": 1075,
+              "output_tokens": 377,
+              "attempts": 1,
+              "executions": 0
+            },
+            "elapsed_seconds": 15.878970901000002,
+            "logical_elapsed_seconds": 39.4320080550001,
+            "unknown_usage": false,
+            "events": [
+              {
+                "stage": "diagnosis",
+                "estimated_input": 1882,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 141,
+                  "prompt_tokens": 413,
+                  "total_tokens": 554,
+                  "completion_tokens_details": null
+                },
+                "seconds": 9.69999996414117e-06
+              },
+              {
+                "stage": "repair",
+                "estimated_input": 4188,
+                "reserved_output": 800,
+                "status": "completed",
+                "usage": {
+                  "completion_tokens": 236,
+                  "prompt_tokens": 662,
+                  "total_tokens": 898,
+                  "completion_tokens_details": null
+                },
+                "seconds": 15.872512501000074
+              }
+            ]
+          },
+          "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=status)",
+          "changed": [],
+          "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter bins by temperature 'cold' and join with the vaults table to filter by the specific vault ID 'V-B'.\",\n      \"sql\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'\"\n    },\n    \"justification\": \"The original plan incorrectly filtered by vault status instead of the vault ID. The updated plan correctly joins the tables and filters by the identifier.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'\",\n    \"justification\": \"Corrected the join condition and the filter criteria to match the vault ID 'V-B' instead of the status column.\"\n  }\n}",
+          "model_proposed": {
+            "plan": {
+              "description": "Filter bins by temperature 'cold' and join with the vaults table to filter by the specific vault ID 'V-B'.",
+              "sql": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'"
+            },
+            "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'"
+          },
+          "checked_proposal": {
+            "plan": "Filter bins by temperature 'cold' and join with the vaults table to filter by the specific vault ID 'V-B'.\n\n```sql\nSELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'\n```",
+            "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'",
+            "sql_initial": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'"
+          },
+          "format_error": null,
+          "out_of_scope": [],
+          "normalized_sql_wrappers": [],
+          "revalidation": {
+            "artifact_id": "plan",
+            "events": [
+              {
+                "artifact_id": "plan",
+                "action": "direct_edit",
+                "verdict": {
+                  "confirmed": false,
+                  "evidence": "One verifiable SQL block expressing the same fixture repair."
+                },
+                "justification": "The original plan incorrectly filtered by vault status instead of the vault ID. The updated plan correctly joins the tables and filters by the identifier.",
+                "changed_parents": [],
+                "previous_version": "f0dd565c75534f97dc309e98d19972ededb59929af589b2b6232c11c36688c78",
+                "dependency_versions": [
+                  [
+                    "intent",
+                    "b109f48524c89cea5ed72d7914303ee4c9b3a6bcdde4582a199d078df9733de3"
+                  ],
+                  [
+                    "selection",
+                    "20d599ba47e0582087a34ca2817d69231173eb077bc82b2a8b349c6bc4648034"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

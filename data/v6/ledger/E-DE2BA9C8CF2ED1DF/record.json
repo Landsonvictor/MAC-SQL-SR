@@ -1,0 +1,205 @@
+{
+  "case_id": "E-DE2BA9C8CF2ED1DF",
+  "initial_sha256": "cf608aa582429a7e0d3651654cbf4ebcd66e59b8030eb015e14f66f7142debc4",
+  "order": [
+    "selective",
+    "generic"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "selective": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1010,
+          "output_tokens": 289,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 31.57972973400001,
+        "logical_elapsed_seconds": 31.579730034000022,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1908,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 175,
+              "prompt_tokens": 417,
+              "total_tokens": 592,
+              "completion_tokens_details": null
+            },
+            "seconds": 15.656485525999983
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 2835,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 114,
+              "prompt_tokens": 593,
+              "total_tokens": 707,
+              "completion_tokens_details": null
+            },
+            "seconds": 15.916616508000004
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE label='G-03')) AND element='N'",
+      "changed": [],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03' OR alternate='G-03')) AND element='N'\",\n    \"justification\": \"The original query incorrectly filtered by 'label', which only accepts 'open' or 'closed'. The identifier 'G-03' must be matched against the 'id' or 'alternate' fields of the gardens table to correctly identify the target garden.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03' OR alternate='G-03')) AND element='N'"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE id='G-03' OR alternate='G-03')) AND element='N'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "sql_final",
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The original query incorrectly filtered by 'label', which only accepts 'open' or 'closed'. The identifier 'G-03' must be matched against the 'id' or 'alternate' fields of the gardens table to correctly identify the target garden.",
+            "changed_parents": [],
+            "previous_version": "36dd13b97fe5f24fd251e14b8f54a475bb70f24a38ed77036761e2b171206e45",
+            "dependency_versions": [
+              [
+                "intent",
+                "a25b4c68bdf2c68a20b5ac74e20bbf8cd5a1007f89108e7c72b7d360c750df4f"
+              ],
+              [
+                "selection",
+                "3ce7ee5704d5030f4e8d40780da7e97a315521bc4d5e8b4ef30cf9972833569a"
+              ],
+              [
+                "sql_initial",
+                "1a6f85c78bafe0c2fd77d20fd9e5048a33a81d57ca321ebc68e6676674c0bb64"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "generic": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1121,
+          "output_tokens": 382,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 19.607114224999975,
+        "logical_elapsed_seconds": 35.26357305099998,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1908,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 175,
+              "prompt_tokens": 417,
+              "total_tokens": 592,
+              "completion_tokens_details": null
+            },
+            "seconds": 1.0900000006586197e-05
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4306,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 207,
+              "prompt_tokens": 704,
+              "total_tokens": 911,
+              "completion_tokens_details": null
+            },
+            "seconds": 19.600850423999987
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM samples WHERE (garden_id=(SELECT id FROM gardens WHERE label='G-03')) AND element='N'",
+      "changed": [],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Count the number of samples where the element is 'nitrogen' and the garden_id corresponds to the garden with id 'G-03'.\",\n      \"sql\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'\"\n    },\n    \"justification\": \"The original plan incorrectly assumed 'G-03' was a label. Based on the schema, 'G-03' is the identifier for the garden, so we filter samples directly by garden_id.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'\",\n    \"justification\": \"Corrected the filter to use the garden_id directly as 'G-03' is the identifier, not a label.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Count the number of samples where the element is 'nitrogen' and the garden_id corresponds to the garden with id 'G-03'.",
+          "sql": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'"
+        },
+        "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'"
+      },
+      "checked_proposal": {
+        "plan": "Count the number of samples where the element is 'nitrogen' and the garden_id corresponds to the garden with id 'G-03'.\n\n```sql\nSELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'\n```",
+        "sql_final": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'",
+        "sql_initial": "SELECT COUNT(*) FROM samples WHERE garden_id = 'G-03' AND element = 'nitrogen'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "plan",
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The original plan incorrectly assumed 'G-03' was a label. Based on the schema, 'G-03' is the identifier for the garden, so we filter samples directly by garden_id.",
+            "changed_parents": [],
+            "previous_version": "6142ffcf3c1f60bd3e180fff1249008256a2d891cfbf5168c76a1c806c549e87",
+            "dependency_versions": [
+              [
+                "intent",
+                "a25b4c68bdf2c68a20b5ac74e20bbf8cd5a1007f89108e7c72b7d360c750df4f"
+              ],
+              [
+                "selection",
+                "3ce7ee5704d5030f4e8d40780da7e97a315521bc4d5e8b4ef30cf9972833569a"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

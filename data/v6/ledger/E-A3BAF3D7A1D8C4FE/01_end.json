@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 413,
+    "total_tokens": 549,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The query filters for temperature='warm', but the schema does not define 'warm' as a valid value for the temperature field, nor is it provided in the evidence.\",\n      \"evidence\": \"The evidence defines allowed values for vaults.status but provides no definition or allowed values for bins.temperature, making the filter 'warm' an assumption.\",\n      \"source_quote\": \"temperature='warm'\",\n      \"confidence\": \"medium\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 128.609870978,
+  "dispatch_epoch_ns": 1796593614511739378,
+  "queue_wait_seconds": 12.505894718000008,
+  "provider_seconds": 1.5017690900000105
+}

@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 321,
+    "prompt_tokens": 423,
+    "total_tokens": 744,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter for 'hot' bins is applied to the 'temperature' column, but the schema does not define 'temperature' as a categorical field for 'hot' bins, and the question implies a status or property not explicitly mapped to the 'temperature' column.\",\n      \"evidence\": \"The schema defines 'bins' columns as ['id', 'vault_id', 'temperature']. There is no evidence that 'temperature' contains the value 'hot'.\",\n      \"source_quote\": \"b.temperature='hot'\",\n      \"confidence\": \"medium\"\n    },\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter for the vault identifier uses 'v.id' instead of the vault's name or label, assuming 'V-A' is an ID, while the schema suggests 'V-A' might be a label or note.\",\n      \"evidence\": \"The question asks for vault 'V-A'. The schema defines 'vaults' as ['id', 'status', 'note']. It is ambiguous if 'V-A' is the 'id' or a 'note'.\",\n      \"source_quote\": \"v.id='V-A'\",\n      \"confidence\": \"low\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 352.917632475,
+  "dispatch_epoch_ns": 1796593838819502175,
+  "queue_wait_seconds": 12.95469625200002,
+  "provider_seconds": 2.0045332120000126
+}

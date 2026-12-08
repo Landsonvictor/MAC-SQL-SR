@@ -1,0 +1,15 @@
+{
+  "stage": "diagnosis",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 214,
+    "prompt_tokens": 410,
+    "total_tokens": 624,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"artifact_id\": \"sql_final\",\n      \"category\": \"F01\",\n      \"criterion\": \"The filter condition must correctly map the garden identifier provided in the question to the database schema.\",\n      \"evidence\": \"The question asks for samples from garden 'G-02'. The schema definition states that 'gardens.id' is the identifier field, but the SQL uses 'G-02' as a literal string comparison against 'id'. If 'G-02' is a label or a specific identifier format, the query fails to account for the possibility that 'G-02' might be a value in the 'label' column or a specific format that requires validation against the 'gardens' table structure.\",\n      \"source_quote\": \"SELECT id FROM samples WHERE (SELECT id FROM gardens WHERE 'G-02'=id)=garden_id\",\n      \"confidence\": \"medium\"\n    }\n  ]\n}",
+  "dispatch_monotonic_seconds": 112.592860839,
+  "dispatch_epoch_ns": 1796593598494729539,
+  "queue_wait_seconds": 14.619750605000007,
+  "provider_seconds": 3.466447622000004
+}

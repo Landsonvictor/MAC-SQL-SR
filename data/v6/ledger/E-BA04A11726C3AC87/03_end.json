@@ -1,0 +1,15 @@
+{
+  "stage": "repair",
+  "status": "complete",
+  "usage": {
+    "completion_tokens": 260,
+    "prompt_tokens": 661,
+    "total_tokens": 921,
+    "completion_tokens_details": null
+  },
+  "raw_response": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter bins by the specified vault ID 'V-D' and the temperature status 'warm'.\",\n      \"sql\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\"\n    },\n    \"justification\": \"The original plan incorrectly used the vault status field for filtering by ID. The revised plan correctly joins the bins and vaults tables to filter by the specific vault ID and temperature.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T2.id = 'V-D' AND T1.temperature = 'warm'\",\n    \"justification\": \"The original SQL query was logically flawed by attempting to filter vaults by status using an ID value. The corrected query uses a JOIN to properly associate bins with the specific vault ID 'V-D' and filters by the 'warm' temperature.\"\n  }\n}",
+  "dispatch_monotonic_seconds": 497.140069898,
+  "dispatch_epoch_ns": 1796593983041940298,
+  "queue_wait_seconds": 14.381657347999976,
+  "provider_seconds": 1.6825348500000246
+}

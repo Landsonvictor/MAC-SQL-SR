@@ -1,0 +1,205 @@
+{
+  "case_id": "E-775D096D0F0F15FA",
+  "initial_sha256": "1889564195256ac255d71be5caaa686519f50afb85bbd61b3d6bf1ef21a05ad5",
+  "order": [
+    "selective",
+    "generic"
+  ],
+  "physical_stages": [
+    "diagnosis",
+    "repair",
+    "repair"
+  ],
+  "arms": {
+    "selective": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 964,
+          "output_tokens": 239,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 31.632035763999966,
+        "logical_elapsed_seconds": 31.632036063999976,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1882,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 141,
+              "prompt_tokens": 413,
+              "total_tokens": 554,
+              "completion_tokens_details": null
+            },
+            "seconds": 23.55306315400003
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 2717,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 98,
+              "prompt_tokens": 551,
+              "total_tokens": 649,
+              "completion_tokens_details": null
+            },
+            "seconds": 8.072921409999935
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=status)",
+      "changed": [],
+      "proposal_raw": "{\n  \"sql_final\": {\n    \"content\": \"SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE id='V-B')\",\n    \"justification\": \"The original query incorrectly compared the vault identifier 'V-B' against the 'status' column. The corrected query matches 'V-B' against the 'id' column of the vaults table as specified in the schema evidence.\"\n  }\n}",
+      "model_proposed": {
+        "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE id='V-B')"
+      },
+      "checked_proposal": {
+        "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE id='V-B')"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "sql_final",
+        "events": [
+          {
+            "artifact_id": "sql_final",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "Verified identifier and preservation of the remaining SQL shape."
+            },
+            "justification": "The original query incorrectly compared the vault identifier 'V-B' against the 'status' column. The corrected query matches 'V-B' against the 'id' column of the vaults table as specified in the schema evidence.",
+            "changed_parents": [],
+            "previous_version": "4381b4bfe08e570a485978d377e896df2298254f4c5f8a15907013df511e3d35",
+            "dependency_versions": [
+              [
+                "intent",
+                "b109f48524c89cea5ed72d7914303ee4c9b3a6bcdde4582a199d078df9733de3"
+              ],
+              [
+                "selection",
+                "20d599ba47e0582087a34ca2817d69231173eb077bc82b2a8b349c6bc4648034"
+              ],
+              [
+                "sql_initial",
+                "2b04f4a7d3cc8b2f7fce708b5d2c35ee2ad079755bf83e2e0d3aeee0aa31f862"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "generic": {
+      "status": "rejected",
+      "reason": "validation_failed",
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 2,
+          "input_tokens": 1075,
+          "output_tokens": 377,
+          "attempts": 1,
+          "executions": 0
+        },
+        "elapsed_seconds": 15.878970901000002,
+        "logical_elapsed_seconds": 39.4320080550001,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1882,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 141,
+              "prompt_tokens": 413,
+              "total_tokens": 554,
+              "completion_tokens_details": null
+            },
+            "seconds": 9.69999996414117e-06
+          },
+          {
+            "stage": "repair",
+            "estimated_input": 4188,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 236,
+              "prompt_tokens": 662,
+              "total_tokens": 898,
+              "completion_tokens_details": null
+            },
+            "seconds": 15.872512501000074
+          }
+        ]
+      },
+      "sql_final": "SELECT id FROM bins WHERE temperature='cold' AND vault_id=(SELECT id FROM vaults WHERE 'V-B'=status)",
+      "changed": [],
+      "proposal_raw": "{\n  \"plan\": {\n    \"content\": {\n      \"description\": \"Filter bins by temperature 'cold' and join with the vaults table to filter by the specific vault ID 'V-B'.\",\n      \"sql\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'\"\n    },\n    \"justification\": \"The original plan incorrectly filtered by vault status instead of the vault ID. The updated plan correctly joins the tables and filters by the identifier.\"\n  },\n  \"sql_final\": {\n    \"content\": \"SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'\",\n    \"justification\": \"Corrected the join condition and the filter criteria to match the vault ID 'V-B' instead of the status column.\"\n  }\n}",
+      "model_proposed": {
+        "plan": {
+          "description": "Filter bins by temperature 'cold' and join with the vaults table to filter by the specific vault ID 'V-B'.",
+          "sql": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'"
+        },
+        "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'"
+      },
+      "checked_proposal": {
+        "plan": "Filter bins by temperature 'cold' and join with the vaults table to filter by the specific vault ID 'V-B'.\n\n```sql\nSELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'\n```",
+        "sql_final": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'",
+        "sql_initial": "SELECT T1.id FROM bins AS T1 JOIN vaults AS T2 ON T1.vault_id = T2.id WHERE T1.temperature = 'cold' AND T2.id = 'V-B'"
+      },
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": "plan",
+        "events": [
+          {
+            "artifact_id": "plan",
+            "action": "direct_edit",
+            "verdict": {
+              "confirmed": false,
+              "evidence": "One verifiable SQL block expressing the same fixture repair."
+            },
+            "justification": "The original plan incorrectly filtered by vault status instead of the vault ID. The updated plan correctly joins the tables and filters by the identifier.",
+            "changed_parents": [],
+            "previous_version": "f0dd565c75534f97dc309e98d19972ededb59929af589b2b6232c11c36688c78",
+            "dependency_versions": [
+              [
+                "intent",
+                "b109f48524c89cea5ed72d7914303ee4c9b3a6bcdde4582a199d078df9733de3"
+              ],
+              [
+                "selection",
+                "20d599ba47e0582087a34ca2817d69231173eb077bc82b2a8b349c6bc4648034"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

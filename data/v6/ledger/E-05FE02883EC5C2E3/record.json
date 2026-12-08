@@ -1,0 +1,115 @@
+{
+  "case_id": "E-05FE02883EC5C2E3",
+  "initial_sha256": "ad6f4b901708246452619e5d462b80806595711a2f9dce30f14ed8a155736196",
+  "order": [
+    "generic",
+    "selective"
+  ],
+  "physical_stages": [
+    "diagnosis"
+  ],
+  "arms": {
+    "generic": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 423,
+          "output_tokens": 321,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 14.977687864000018,
+        "logical_elapsed_seconds": 14.977688463999982,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1895,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 321,
+              "prompt_tokens": 423,
+              "total_tokens": 744,
+              "completion_tokens_details": null
+            },
+            "seconds": 14.97411746399996
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.id='V-A') AND b.temperature='hot'",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    },
+    "selective": {
+      "status": "unchanged",
+      "reason": null,
+      "budget": {
+        "limits": {
+          "calls": 4,
+          "input_tokens": 24000,
+          "output_tokens": 2000,
+          "attempts": 1,
+          "executions": 4,
+          "seconds": 120
+        },
+        "used": {
+          "calls": 1,
+          "input_tokens": 423,
+          "output_tokens": 321,
+          "attempts": 0,
+          "executions": 0
+        },
+        "elapsed_seconds": 0.0043868999999858715,
+        "logical_elapsed_seconds": 14.978483363999999,
+        "unknown_usage": false,
+        "events": [
+          {
+            "stage": "diagnosis",
+            "estimated_input": 1895,
+            "reserved_output": 800,
+            "status": "completed",
+            "usage": {
+              "completion_tokens": 321,
+              "prompt_tokens": 423,
+              "total_tokens": 744,
+              "completion_tokens_details": null
+            },
+            "seconds": 9.199999965403549e-06
+          }
+        ]
+      },
+      "sql_final": "SELECT COUNT(*) FROM bins b WHERE b.vault_id=(SELECT v.id FROM vaults v WHERE v.id='V-A') AND b.temperature='hot'",
+      "changed": [],
+      "proposal_raw": null,
+      "model_proposed": null,
+      "checked_proposal": null,
+      "format_error": null,
+      "out_of_scope": [],
+      "normalized_sql_wrappers": [],
+      "revalidation": {
+        "artifact_id": null,
+        "events": []
+      }
+    }
+  }
+}

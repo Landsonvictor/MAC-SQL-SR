@@ -1,0 +1,43 @@
+{
+  "mode": "synthetic_gemini",
+  "cases": 16,
+  "faults": 8,
+  "controls": 8,
+  "metrics": {
+    "generic": {
+      "rejected": 7,
+      "faults_not_recovered": 7,
+      "reason_validation_failed": 7,
+      "unchanged": 8,
+      "controls_preserved": 8,
+      "accepted": 1,
+      "faults_recovered": 1
+    },
+    "selective": {
+      "rejected": 5,
+      "faults_not_recovered": 5,
+      "reason_validation_failed": 5,
+      "unchanged": 8,
+      "controls_preserved": 8,
+      "accepted": 3,
+      "faults_recovered": 3
+    }
+  },
+  "logical_resources": {
+    "generic": {
+      "calls": 24,
+      "input_tokens": 12318,
+      "output_tokens": 4897,
+      "attempts": 8,
+      "executions": 1
+    },
+    "selective": {
+      "calls": 24,
+      "input_tokens": 11430,
+      "output_tokens": 3951,
+      "attempts": 8,
+      "executions": 3
+    }
+  },
+  "source_seal_sha256": "cd08f7be06bf2b6d35113bda442e111bbba18b44e88a78d9edd3ca8698a9761e"
+}
